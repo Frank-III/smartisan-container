@@ -1,0 +1,82 @@
+name: 机型兼容性报告 / Device Report
+description: 反馈在你的手机上的运行情况（无论成功还是失败都很欢迎） / Share how well it runs on your phone, good or bad
+title: "[device] "
+labels: ["device report"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢分享真机测试结果！你的反馈将帮助我们完善机型兼容性表格。
+        Thank you for testing! Your report helps keep the device compatibility matrix accurate.
+
+  - type: input
+    id: device
+    attributes:
+      label: 手机型号与芯片 / Device model & SoC
+      placeholder: "OPPO Find N6, Snapdragon 8 Elite"
+    validations:
+      required: true
+
+  - type: input
+    id: android
+    attributes:
+      label: 宿主 Android 版本与系统 / Host Android version & ROM
+      placeholder: "Android 15 (ColorOS 15)"
+    validations:
+      required: true
+
+  - type: input
+    id: kernel
+    attributes:
+      label: 内核版本 / Kernel version
+      placeholder: "6.6.x-android15-..."
+    validations:
+      required: true
+
+  - type: input
+    id: ram_storage
+    attributes:
+      label: 手机内存 / Host RAM
+      placeholder: "16 GB"
+    validations:
+      required: true
+
+  - type: input
+    id: apk_version
+    attributes:
+      label: APK 版本 / APK version
+      placeholder: "v12 (1.10-arm64-v12)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: result
+    attributes:
+      label: 能运行到哪一步 / How far it gets
+      options:
+        - 成功进入 Smartisan OS 桌面，可正常交互 / Reaches Smartisan OS launcher and is usable
+        - 进入桌面，但存在显示、触摸或稳定性问题 / Reaches launcher, with glitches or instability
+        - 卡在开机画面或黑屏 / Stuck on boot splash or black screen
+        - 仅 Stage 1 / Stage 2 通过，完整启动失败 / Only Stage 1 / Stage 2 succeeds
+        - 解包失败或无法启动 / Unpack fails or does not start at all
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: works
+    attributes:
+      label: 已验证正常的功能 / What works
+      options:
+        - label: "流式解包 rootfs（0: Unpack） / Streamed rootfs unpack"
+        - label: 画面显示与屏幕比例（含刘海/挖孔或折叠屏） / Display & aspect ratio (including cutout or foldable)
+        - label: 触摸与手势输入 / Touch input
+        - label: 底部控制栏（返回 / 主页 / 多任务 / 折叠） / Bottom control bar (Back / Home / Recents / Hide)
+        - label: Smartisan 桌面与基础内置应用 / Smartisan launcher & built-in apps
+        - label: 切回宿主应用后后台保活与无缝返回 / Background keep-alive & clean reattach
+        - label: 停止容器（应用内 Stop 或通知栏 Stop） / Clean stop (in-app or notification)
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: 体验细节、截图或日志 / Notes, screenshots, or logs
+      description: 欢迎补充启动耗时、屏幕分辨率、是否修改过子进程限制，以及界面截图（请先抹除个人隐私信息）。 / Share boot time, resolution, whether child-process limits were lifted, and screenshots (redact personal info).

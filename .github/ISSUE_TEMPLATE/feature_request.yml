@@ -1,0 +1,28 @@
+name: 功能建议 / Feature Request
+description: 希望增加的功能、硬件适配或交互改进 / Suggest a new feature, hardware bridge, or UX improvement
+title: "[request] "
+labels: ["enhancement", "needs triage"]
+body:
+  - type: checkboxes
+    id: before
+    attributes:
+      label: 提交前确认 / Before submitting
+      options:
+        - label: 我已搜索现有 Issue，确认尚未有人提出相同建议 / I searched existing issues to avoid duplicates
+          required: true
+        - label: 我已阅读 [尚未支持与已知限制](https://github.com/Frank-III/smartisan-container/blob/main/README.md#尚未支持与已知限制) / I checked the Not Supported Yet list
+          required: true
+
+  - type: textarea
+    id: goal
+    attributes:
+      label: 你希望实现什么 / What you want to do
+      description: 请说明使用场景以及当前遇到的限制。 / Explain the use case and what currently blocks you.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 期望的工作方式 / How it could work
+      description: "可选：你期望的交互、配置项或实现思路。 / Optional: proposed UX, settings, or technical approach."

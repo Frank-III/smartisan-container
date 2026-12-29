@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 尚未支持与已知限制 / Known Limitations
+    url: https://github.com/Frank-III/smartisan-container/blob/main/README.md#尚未支持与已知限制
+    about: 提交问题前，请先查看已知限制（GPU 硬件加速、蓝牙/通话、手势冲突等）。 / Check known limitations before filing a bug.
+  - name: 使用交流与问答 / Questions & Discussions
+    url: https://github.com/Frank-III/smartisan-container/discussions
+    about: 使用方法、构建环境或一般性讨论请前往 Discussions。 / Usage questions, build help, and general discussion.
+  - name: 安全漏洞私下报告 / Report a Security Vulnerability
+    url: https://github.com/Frank-III/smartisan-container/security/advisories/new
+    about: 请勿在公开 Issue 披露安全问题，请通过此私密通道提交。 / Do not file public issues for security vulnerabilities.

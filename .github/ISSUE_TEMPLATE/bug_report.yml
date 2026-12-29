@@ -1,0 +1,120 @@
+name: 问题反馈 / Bug Report
+description: 容器或系统无法启动、卡住、闪退或显示异常 / Container or Smartisan OS fails, hangs, crashes, or renders incorrectly
+title: "[bug] "
+labels: ["bug", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        可以使用中文或英文填写。每个 Issue 请只反馈一个问题。
+        Chinese or English is welcome. Please report one issue per ticket.
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: 提交前确认 / Before submitting
+      options:
+        - label: 我已查阅 [尚未支持与已知限制](https://github.com/Frank-III/smartisan-container/blob/main/README.md#尚未支持与已知限制) 及已有 Issue，确认并非重复问题 / I checked Known Limitations and existing issues
+          required: true
+        - label: 我已在最新版 APK 上复现此问题 / I reproduced this on the latest release APK
+          required: true
+        - label: 我已检查并删除日志中的个人隐私信息（如序列号、账号、Wi-Fi 名称等） / I removed personal data (serials, accounts, Wi-Fi SSIDs) from attached logs
+          required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 问题出现的阶段 / Where it happens
+      options:
+        - 0. 解包容器系统 / Unpacking rootfs
+        - 1. 运行时初始化（Stage 1 / 诊断探针） / Runtime bring-up (Stage 1)
+        - 2. 核心服务与 SurfaceFlinger（Stage 2） / Core services & SurfaceFlinger (Stage 2)
+        - 3. 完整启动（Zygote & Smartisan OS 桌面） / Full boot (Zygote & Smartisan OS)
+        - 显示、屏幕比例或触摸输入 / Display, aspect ratio, or touch input
+        - 容器内应用运行 / Apps inside the container
+        - 后台切换、恢复或停止容器 / Backgrounding, reattaching, or stopping
+        - 其他 / Something else
+    validations:
+      required: true
+
+  - type: input
+    id: device
+    attributes:
+      label: 手机型号与芯片 / Device model & SoC
+      placeholder: "nubia Z70 Ultra (P0110), Snapdragon 8 Elite"
+    validations:
+      required: true
+
+  - type: input
+    id: android
+    attributes:
+      label: 宿主 Android 版本与系统 / Host Android version & ROM
+      placeholder: "Android 15 (MyOS 15)"
+    validations:
+      required: true
+
+  - type: input
+    id: kernel
+    attributes:
+      label: 内核版本 / Kernel version
+      description: 可在「设置 → 关于手机 → 内核版本」或 `adb shell uname -r` 查看 / From Settings → About phone or `adb shell uname -r`
+      placeholder: "6.6.30-android15-8-..."
+    validations:
+      required: true
+
+  - type: input
+    id: apk_version
+    attributes:
+      label: APK 版本 / APK version
+      description: 应用界面标题或系统应用信息中显示的版本号 / Shown in app title bar or Android App Info
+      placeholder: "v12 (1.10-arm64-v12)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题现象与预期表现 / What happened & expected behavior
+      description: 请描述实际发生了什么，以及你预期应该怎样。 / Describe what you saw and what you expected instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤 / Steps to reproduce
+      value: |
+        1. 
+        2. 
+        3. 
+    validations:
+      required: true
+
+  - type: dropdown
+    id: frequency
+    attributes:
+      label: 出现频率 / How often
+      options:
+        - 每次必现 / Always
+        - 偶发 / Sometimes
+        - 仅遇到一次 / Only once so far
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: log_checklist
+    attributes:
+      label: 诊断日志检查项 / Diagnostic log checklist
+      description: 日志能极大加快定位速度；若无日志可能被标记为 `needs info`。 / Logs greatly speed up triage.
+      options:
+        - label: 已附上 `last_trace.log`（路径：`/data/data/com.smartisan.container/files/last_trace.log`，或在应用控制台复制的 `--- Last synced trace ---` 片段） / Attached `last_trace.log` or synced trace snippet
+        - label: 已附上宿主 `logcat` 片段（如 `adb logcat -d -s SmartisanContainer SmtBridge`） / Attached `logcat` output
+        - label: 已附上截图或录屏 / Attached screenshot or screen recording
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志、截图或补充信息 / Logs, screenshots, or additional context
+      description: 请将 `last_trace.log`、`logcat` 文本或截图拖拽/粘贴到此处。 / Paste or drop `last_trace.log`, `logcat` excerpts, or screenshots here.
+      placeholder: |
+        粘贴关键日志或拖拽附件到此区域...
