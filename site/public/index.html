@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Smartisan OS Container</title>
+    <meta
+      name="description"
+      content="Open-source Android container runtime for Smartisan OS 8.5 on stock arm64 phones. Explore device tests, limitations and build instructions.">
+    <link rel="icon" href="emblem.svg">
+    <link rel="stylesheet" href="tokens.css">
+    <link rel="stylesheet" href="style.css">
+    <script defer src="site.js"></script>
+  </head>
+  <body>
+    <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <path
+          id="cube"
+          d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M8 4.8l9 5"
+        />
+        <path
+          id="layers"
+          d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"
+        />
+        <path
+          id="mobile"
+          d="M7 2h10q2 0 2 2v16q0 2-2 2H7q-2 0-2-2V4q0-2 2-2M11 18h2"
+        />
+        <path id="pulse" d="M2 12h5l3-8 4 16 3-8h5" />
+        <path id="book" d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15" />
+        <path id="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z" />
+        <path
+          id="sun"
+          d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
+        />
+        <path id="terminal" d="m4 6 6 6-6 6m8 0h8" />
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#top"
+          ><img src="emblem.svg" alt="" width="33" height="33">Smartisan OS
+          Container</a
+        >
+        <nav>
+          <a href="#features" data-zh="功能">Features</a
+          ><a href="#architecture" data-zh="工作原理">How it works</a
+          ><a href="#devices" data-zh="兼容性">Compatibility</a
+          ><a href="#build" data-zh="构建">Build</a>
+        </nav>
+        <button type="button" class="key" id="language" data-zh="English">简体中文</button>
+        <button type="button"
+          class="key"
+          id="theme"
+          aria-label="Dark mode"
+          aria-pressed="false"
+        >
+          <svg viewBox="0 0 24 24"><use href="#moon" /></svg>
+        </button>
+      </div>
+    </header>
+    <main id="top">
+      <div class="hero">
+        <div class="wrap">
+          <div class="intro">
+            <div class="notice">
+              <i></i
+              ><span data-zh="早期测试中，暂不适合日常使用"
+                >Early test · Not for daily use yet</span
+              >
+            </div>
+            <h1>Smartisan OS<br>Container</h1>
+            <p
+              data-zh="像打开普通应用一样，在原厂 arm64 Android 手机上运行 Smartisan OS 8.5（Android 17）。"
+            >
+              Run Smartisan OS 8.5 (Android 17) as an ordinary app on stock
+              arm64 Android phones.
+            </p>
+            <p data-zh="免 Root，免刷机，无需虚拟机。">
+              No root, no flashing, no VM.
+            </p>
+            <div class="actions">
+              <a
+                class="key primary"
+                href="https://github.com/Frank-III/smartisan-container"
+                ><svg viewBox="0 0 24 24"><use href="#terminal" /></svg
+                ><span data-zh="在 GitHub 查看">View on GitHub</span></a
+              >
+              <a class="key" href="#build"
+                ><svg viewBox="0 0 24 24"><use href="#book" /></svg
+                ><span data-zh="构建指南">Build guide</span></a
+              >
+            </div>
+            <div class="links">
+              <a
+                href="https://github.com/Frank-III/smartisan-container/issues/new?template=bug_report.yml"
+                data-zh="反馈问题"
+                >Report a bug</a
+              ><a
+                href="https://github.com/Frank-III/smartisan-container/issues/new?template=device_report.yml"
+                data-zh="提交机型报告"
+                >Device report</a
+              ><a
+                href="https://github.com/Frank-III/smartisan-container/discussions"
+                data-zh="社区讨论"
+                >Discussions</a
+              >
+            </div>
+          </div>
+          <div class="showcase">
+            <div class="rings"></div>
+            <div class="phone">
+              <div class="screen">
+                <div class="status">
+                  9:41
+                  <svg viewBox="0 0 60 14">
+                    <path
+                      d="M1 12v-2m4 2V8m4 4V6m4 6V3M20 5q7-6 14 0m-12 3q5-4 10 0m-7 2q2-1 4 0m-2 2h.1M40 2h16v10H40zm18 4v2"
+                    />
+                    <path stroke-width="5" d="M43 7h10" />
+                  </svg>
+                </div>
+                <div class="title" data-zh="容器控制">Container Control</div>
+                <div class="panel">
+                  <div class="card">
+                    <div class="row">
+                      <img src="emblem.svg" width="39" height="39" alt="">
+                      <div>
+                        <strong>Smartisan OS 8.5</strong
+                        ><small
+                          ><i id="led"></i
+                          ><span id="state" aria-live="polite"></span
+                        ></small>
+                      </div>
+                      <button type="button"
+                        role="switch"
+                        aria-label="Container"
+                        aria-checked="true"
+                        class="sw"
+                        id="power"
+                      ></button>
+                    </div>
+                  </div>
+                  <div class="card metrics">
+                    <div>
+                      <small data-zh="内存 (PSS)">Memory (PSS)</small
+                      ><b id="pss">824</b> MB
+                    </div>
+                    <div>
+                      <small data-zh="进程数">Processes</small
+                      ><b id="count">18</b> / 32
+                    </div>
+                    <svg viewBox="0 0 260 68" preserveAspectRatio="none">
+                      <defs>
+                        <linearGradient id="fade" x2="0" y2="1">
+                          <stop stop-color="currentColor" stop-opacity=".45" />
+                          <stop
+                            offset="1"
+                            stop-color="currentColor"
+                            stop-opacity=".04"
+                          />
+                        </linearGradient>
+                      </defs>
+                      <path id="area" fill="url(#fade)" stroke="none" />
+                      <path id="line" />
+                    </svg>
+                  </div>
+                  <div class="card">
+                    <div class="row">
+                      <svg viewBox="0 0 24 24" class="badge"><use href="#layers" /></svg
+                      ><span data-zh="启动阶段">Boot stage</span
+                      ><small id="stage"></small>
+                    </div>
+                    <div class="row">
+                      <svg viewBox="0 0 24 24" class="badge"><use href="#pulse" /></svg
+                      ><span data-zh="内存守护">Memory guard</span
+                      ><button type="button"
+                        class="sw"
+                        role="switch"
+                        aria-label="Memory guard"
+                        aria-checked="true"
+                        id="guard"
+                      ></button>
+                    </div>
+                  </div>
+                  <button type="button" class="key" id="restart" data-zh="重新启动容器">
+                    Restart container
+                  </button>
+                </div>
+                <div class="panel" hidden>
+                  <p data-zh="画面传给宿主，触控事件返回容器。">
+                    Frames travel to the host. Touch events travel back.
+                  </p>
+                  <div id="mini"></div>
+                  <a href="#architecture" data-zh="了解工作原理 ↓"
+                    >How it works ↓</a
+                  >
+                </div>
+                <div class="panel" hidden>
+                  <strong data-zh="勾选设备满足的条件"
+                    >Check your phone’s specs</strong
+                  >
+                  <div class="card" id="specs">
+                    <label class="row"
+                      ><input type="checkbox">arm64-v8a</label
+                    >
+                    <label class="row"
+                      ><input type="checkbox">Android 12+</label
+                    >
+                    <label class="row"
+                      ><input type="checkbox"><span data-zh="至少 6 GB 内存"
+                        >6 GB RAM or more</span
+                      ></label
+                    >
+                    <label class="row"
+                      ><input type="checkbox"><span
+                        data-zh="至少 4 GB 可用空间"
+                        >4 GB free storage</span
+                      ></label
+                    >
+                  </div>
+                  <small id="result" aria-live="polite"></small>
+                  <div class="card" id="matrix"></div>
+                  <a href="#devices" data-zh="查看限制 ↓">See limitations ↓</a>
+                </div>
+                <div class="tabs">
+                  <button type="button" aria-pressed="true">
+                    <svg viewBox="0 0 24 24"><use href="#pulse" /></svg
+                    ><span data-zh="控制">Control</span></button
+                  ><button type="button" aria-pressed="false">
+                    <svg viewBox="0 0 24 24"><use href="#layers" /></svg
+                    ><span data-zh="架构">Architecture</span></button
+                  ><button type="button" aria-pressed="false">
+                    <svg viewBox="0 0 24 24"><use href="#mobile" /></svg
+                    ><span data-zh="设备">Devices</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <small data-zh="交互模拟 · 示例数据"
+              >Interactive demo · Simulated data</small
+            >
+          </div>
+        </div>
+      </div>
+      <div class="wrap content">
+        <section id="features">
+          <h2 data-zh="功能特点">What it can do</h2>
+          <div class="card grid" id="list"></div>
+        </section>
+        <section id="architecture">
+          <h2 data-zh="工作原理">How it works</h2>
+          <div id="stack"></div>
+          <a
+            href="https://github.com/Frank-III/smartisan-container/blob/main/docs/how-it-works.md"
+            data-zh="阅读架构文档 ↗"
+            >Architecture notes ↗</a
+          >
+        </section>
+        <section id="devices">
+          <h2 data-zh="机型兼容性与要求">Device compatibility</h2>
+          <p
+            data-zh="需要 arm64-v8a、Android 12 或更高版本、至少 6 GB 内存（推荐 8 GB 以上）和 4 GB 可用空间。"
+          >
+            Requires arm64-v8a, Android 12 or later, at least 6 GB of RAM (8 GB
+            recommended) and 4 GB of free storage.
+          </p>
+          <div class="card">
+            <table>
+              <thead>
+                <tr>
+                  <th data-zh="设备">Device</th>
+                  <th data-zh="宿主系统">Host</th>
+                  <th data-zh="测试进度">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>nubia Z70 Ultra (P0110)</td>
+                  <td>Android 15</td>
+                  <td data-zh="早期测试">Early test</td>
+                </tr>
+                <tr>
+                  <td>OPPO Find N6</td>
+                  <td>Android 15 / ColorOS</td>
+                  <td data-zh="下一步测试">Testing next</td>
+                </tr>
+                <tr>
+                  <td data-zh="其他 arm64 手机">Other arm64 phones</td>
+                  <td>Android 12+</td>
+                  <td data-zh="欢迎反馈">Reports welcome</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <a
+            href="https://github.com/Frank-III/smartisan-container/issues/new?template=device_report.yml"
+            data-zh="提交机型报告 ↗"
+            >Submit a device report ↗</a
+          >
+        </section>
+        <section>
+          <h2 data-zh="尚未支持">Not supported yet</h2>
+          <ul class="card">
+            <li
+              data-zh="暂不支持硬件 GPU 直通，目前使用 SwiftShader 软件 Vulkan 渲染。"
+            >
+              Hardware GPU passthrough. Graphics currently use SwiftShader
+              software Vulkan.
+            </li>
+            <li data-zh="蜂窝通话、短信、蓝牙、NFC、GPS、指纹和运动传感器。">
+              Cellular calls, SMS, Bluetooth, NFC, GPS, fingerprint and motion
+              sensors.
+            </li>
+            <li data-zh="相机、麦克风和完整音频直通。">
+              Camera, microphone and full audio passthrough.
+            </li>
+            <li data-zh="厂商云服务、账号和应用商店下载。">
+              Vendor cloud services, accounts and app store downloads.
+            </li>
+            <li data-zh="宿主休眠时的闹钟、容器内 OTA 升级和多容器并行。">
+              Alarms while the host sleeps, guest OTA updates and simultaneous
+              containers.
+            </li>
+          </ul>
+        </section>
+        <section id="build">
+          <h2 data-zh="从源码构建">Build from source</h2>
+          <p
+            data-zh="在 Linux x86_64 上安装 Android SDK 和 NDK r27，设置 ANDROID_HOME。以下命令只构建运行时。打包完整应用还需自备 Android 17 arm64 系统构建产物和源码树。"
+          >
+            On Linux x86_64, install the Android SDK and NDK r27 and set
+            ANDROID_HOME. These commands build the runtime only. Packaging the
+            full app also requires your own Android 17 arm64 build and source
+            tree.
+          </p>
+          <div class="card shell">
+            <div>
+              smtrt
+              <button type="button"
+                class="key"
+                id="copy"
+                data-zh="复制命令"
+                aria-live="polite"
+              >
+                Copy commands
+              </button>
+            </div>
+            <pre><code>git clone https://github.com/Frank-III/smartisan-container.git
+cd smartisan-container
+export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018"
+./scripts/build-runtime.sh</code></pre>
+          </div>
+          <a
+            href="https://github.com/Frank-III/smartisan-container/blob/main/docs/building.md"
+            data-zh="完整构建指南 ↗"
+            >Full build guide ↗</a
+          >
+          <p
+            data-zh="容器内的进程共用一个宿主应用沙盒。请勿安装不可信应用或登录敏感账号。"
+          >
+            Guest processes share one host app sandbox. Avoid untrusted apps and
+            sensitive accounts.
+          </p>
+        </section>
+        <footer>
+          <div class="links">
+            <a
+              href="https://github.com/Frank-III/smartisan-container/blob/main/LICENSE"
+              >Apache-2.0</a
+            ><a
+              href="https://github.com/Frank-III/smartisan-container/blob/main/CONTRIBUTING.md"
+              data-zh="参与贡献"
+              >Contributing</a
+            ><a
+              href="https://github.com/Frank-III/smartisan-container/blob/main/SECURITY.md"
+              data-zh="私下报告安全问题"
+              >Report security issues privately</a
+            >
+          </div>
+          <p
+            data-zh="本站和开源仓库均不分发专有固件、包含 Smartisan 系统文件的 APK 或 rootfs 镜像。请自行准备有权使用的系统文件。"
+          >
+            Neither this site nor the open-source repository distributes
+            proprietary firmware, APKs containing Smartisan system files, or
+            rootfs images. Supply your own lawfully obtained guest system.
+          </p>
+          <p
+            data-zh="独立开源项目，与 Smartisan、字节跳动、Google 或 LineageOS 无关联，亦未获其赞助或认可。商标归各自权利人所有。软件按原样提供，不含任何担保。"
+          >
+            An independent project with no affiliation, sponsorship or
+            endorsement from Smartisan, ByteDance, Google or LineageOS.
+            Trademarks belong to their owners. Software is provided as is,
+            without warranty.
+          </p>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
