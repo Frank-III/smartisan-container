@@ -39,7 +39,7 @@ Smartisan OS Container 在你的 Android 手机上通过用户态容器运行时
 
 | 机型 | 芯片 / SoC | 宿主系统 | 当前状态 | 备注 |
 | --- | --- | --- | --- | --- |
-| **nubia Z70 Ultra (`P0110`)** | Snapdragon 8 Elite | Android 15 | 🧪 早期测试中，暂不适合日常使用 | 正在真机验证 v12 稳定性与交互 |
+| **nubia M153（豆包手机）** | Snapdragon 8 Elite | Android 15 | 🧪 早期测试中，暂不适合日常使用 | 正在真机验证稳定性与交互 |
 | **OPPO Find N6** | Snapdragon 8 Elite | Android 15 / ColorOS | 🧪 适配测试中 | 折叠屏内/外屏比例自适应已加入 |
 | **其他 ARM64 Android 手机** | ARM64 (`arm64-v8a`) | Android 12+ | 📋 欢迎提交测试报告 | 请通过[机型报告模板](https://github.com/Frank-III/smartisan-container/issues/new?template=device_report.yml)反馈 |
 

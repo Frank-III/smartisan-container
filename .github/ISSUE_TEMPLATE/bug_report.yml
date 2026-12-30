@@ -41,7 +41,7 @@ body:
     id: device
     attributes:
       label: 手机型号与芯片 / Device model & SoC
-      placeholder: "nubia Z70 Ultra (P0110), Snapdragon 8 Elite"
+      placeholder: "nubia M153 (豆包手机), Snapdragon 8 Elite"
     validations:
       required: true
 

@@ -39,7 +39,7 @@ Smartisan OS Container boots an Android 17 (LineageOS 24.0) + Smartisan OS 8.5 e
 
 | Device | SoC | Host Android | Status | Notes |
 | --- | --- | --- | --- | --- |
-| **nubia Z70 Ultra (`P0110`)** | Snapdragon 8 Elite | Android 15 | 🧪 Early test, not for daily use yet | Ongoing on-device verification for v12 |
+| **nubia M153 (Doubao Phone)** | Snapdragon 8 Elite | Android 15 | 🧪 Early test, not for daily use yet | Ongoing on-device verification |
 | **OPPO Find N6** | Snapdragon 8 Elite | Android 15 / ColorOS | 🧪 Testing next | Foldable cover/inner aspect-ratio handling included |
 | **Other arm64 Android phones** | `arm64-v8a` | Android 12+ | 📋 Reports welcome | Share results via [Device Report](https://github.com/Frank-III/smartisan-container/issues/new?template=device_report.yml) |
 
