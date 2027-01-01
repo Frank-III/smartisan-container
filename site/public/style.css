@@ -1116,3 +1116,143 @@ summary {
     padding: 12px;
   }
 }
+
+.hero-sub {
+  font-size: 0.72em;
+  color: var(--ink-2);
+  font-weight: 400;
+}
+
+/* iPhone Duo 8-shot photo gallery & lightbox */
+.duo-gallery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 26px 0 12px;
+}
+.duo-gallery-head h3 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 600;
+}
+.duo-gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.duo-gallery .shot {
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--t-release), box-shadow var(--t-release);
+}
+.duo-gallery .shot:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -10px #0004;
+}
+.duo-gallery .shot img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  background: #eceae4;
+  border-bottom: 1px solid var(--line);
+}
+[data-theme="dark"] .duo-gallery .shot img {
+  background: #17181c;
+}
+.duo-gallery .shot > div {
+  padding: 10px 12px 12px;
+  display: grid;
+  gap: 2px;
+}
+.duo-gallery .shot strong {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.duo-gallery .shot small {
+  font-size: 12px;
+  line-height: 1.35;
+}
+.duo-lightbox {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  max-width: min(1160px, 95vw);
+  width: 100%;
+  color: var(--text);
+}
+.duo-lightbox::backdrop {
+  background: #0d0e12d6;
+  backdrop-filter: blur(8px);
+}
+.lb-frame {
+  background: var(--page);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+  box-shadow: 0 28px 60px #0008;
+}
+.lb-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+#lb-title {
+  font-weight: 650;
+  font-size: 16px;
+  margin-right: auto;
+}
+#lb-count {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+#lb-close {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.lb-body {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+  align-items: center;
+  gap: 10px;
+}
+#lb-img {
+  width: 100%;
+  max-height: 76vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #141519;
+  display: block;
+}
+.lb-nav {
+  width: 40px;
+  height: 48px;
+  padding: 0;
+  font-size: 24px;
+}
+#lb-sub {
+  text-align: center;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  .duo-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .lb-body {
+    grid-template-columns: 1fr;
+  }
+  .lb-nav {
+    display: none;
+  }
+}

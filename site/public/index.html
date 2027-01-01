@@ -41,8 +41,7 @@
     <header>
       <div class="wrap">
         <a class="brand" href="#top"
-          ><img src="emblem.svg" alt="" width="33" height="33">Smartisan OS
-          Container</a
+          ><img src="emblem.svg" alt="" width="33" height="33">Smartisan OS</a
         >
         <nav>
           <a href="#ios" data-zh="iPhone / Duo">iPhone &amp; Duo</a
@@ -66,7 +65,7 @@
       <div class="hero">
         <div class="wrap">
           <div class="intro">
-            <div class="appmark"><img src="emblem.svg" alt="" width="84" height="84"></div><h1>Smartisan OS<br>Container</h1>
+            <div class="appmark"><img src="emblem.svg" alt="" width="84" height="84"></div><h1>Smartisan OS<br><span class="hero-sub" data-zh="原生跨平台运行">Everywhere</span></h1>
             <p
               data-zh="像打开普通应用一样，在原厂 arm64 Android 手机、iPhone 与折叠屏 iPhone Duo 上原生运行 Smartisan OS 8.5（Android 17）。"
             >
@@ -78,31 +77,26 @@
             </p>
             <div class="notice">
               <i></i
-              ><span data-zh="早期测试中，暂不适合日常使用"
-                >Early test · Not for daily use yet</span
+              ><span data-zh="开源技术研究项目 · 不分发专有固件"
+                >Open-source research · No proprietary firmware distributed</span
               >
             </div>
             <div class="actions">
-<a class="key primary" href="Container-Lite-v12.apk" download>
-<svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-zh="下载诊断包 Lite APK · 2.1 MB（不含系统）">Download Diagnostic Lite APK · 2.1 MB</span></a>
-              <a
-                class="key" id="repo"
-                href="https://github.com/Frank-III/smartisan-container"
-                ><svg viewBox="0 0 24 24"><use href="#terminal" /></svg
-                ><span data-zh="在 GitHub 查看">View on GitHub</span></a
-              >
-              </div>
-<small class="download-note" data-zh="注意：仅 2.1 MB 开源运行时诊断包（v12 · arm64），不含系统镜像，无法独立启动 Smartisan OS。">Note: 2.1 MB open-source runtime diagnostic APK only (v12 · arm64) — no system image included; cannot boot Smartisan OS standalone.</small>
+              <a class="key primary" href="#ios">
+                <svg viewBox="0 0 24 24"><use href="#mobile" /></svg>
+                <span data-zh="iPhone Duo 实录与图集">iPhone Duo Demo &amp; Gallery</span>
+              </a>
+              <a class="key" href="Container-Lite-v12.apk" download>
+                <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-zh="Android 诊断包 Lite APK">Android Lite APK · 2.1 MB</span>
+              </a>
+            </div>
+<small class="download-note" data-zh="注意：Lite APK 仅含 2.1 MB 开源 Android 容器诊断运行时（v12 · arm64），不含系统镜像。iOS 版需在 macOS 本地构建签名。">Note: Lite APK is the 2.1 MB open-source Android diagnostic runtime only (v12 · arm64) — no system image included. iOS builds locally on macOS.</small>
 <details><summary data-zh="验证下载文件">Verify download</summary>
 <small data-zh="本地测试签名，非正式发行版。安装前请核对 SHA-256。">Locally test-signed build. Verify the SHA-256 before installing.</small>
 <div>Container-Lite-v12.apk · SHA-256</div>
 <code id="digest">20a664bc9b997d1d95b989e697ffa2febde1e826d623e19c4b4de049cf20d352</code></details>
-<div class="links"><a href="#ios" data-zh="查看 iPhone Duo 真运行实录">Watch iPhone Duo demo</a><a href="#build" data-zh="构建指南">Build guide</a><a
-                href="https://github.com/Frank-III/smartisan-container/issues/new?template=bug_report.yml"
-                data-zh="反馈问题"
-                >Report a bug</a
-              ><a
-                href="https://github.com/Frank-III/smartisan-container/issues/new?template=device_report.yml"
+<div class="links"><a href="https://github.com/Frank-III/smartisan-ios" data-zh="GitHub · iOS 原生版">GitHub · iOS</a><a href="https://github.com/Frank-III/smartisan-container" data-zh="GitHub · Android 容器">GitHub · Android</a><a href="#build" data-zh="构建指南">Build guide</a><a
+                href="https://github.com/Frank-III/smartisan-ios/issues/new?template=device_report.yml"
                 data-zh="提交机型报告"
                 >Device report</a
               ><a
@@ -293,15 +287,72 @@
             <div class="duo-chapters" role="group" aria-label="Demo chapters">
               <button type="button" class="key chapter-btn" data-seek="1.6" data-zh="0° 外屏一步">0° Cover</button>
               <button type="button" class="key chapter-btn" data-seek="6.2" data-zh="180° 展开桌面">180° Home</button>
-              <button type="button" class="key chapter-btn" data-seek="7.8" data-zh="一步 + 锤子便签">One Step &amp; Notes</button>
+              <button type="button" class="key chapter-btn" data-seek="7.8" data-zh="一步">One Step</button>
+              <button type="button" class="key chapter-btn" data-seek="12.2" data-zh="三栏锤子便签">3-Pane Notes</button>
               <button type="button" class="key chapter-btn" data-seek="15.0" data-zh="大爆炸分词">Big Bang</button>
-              <button type="button" class="key chapter-btn" data-seek="19.5" data-zh="6 卡片满屏多任务">6-Card Recents</button>
+              <button type="button" class="key chapter-btn" data-seek="19.5" data-zh="6 卡片多任务">6-Card Recents</button>
+              <button type="button" class="key chapter-btn" data-seek="25.2" data-zh="博朗计算器">Calculator</button>
               <button type="button" class="key chapter-btn" data-seek="27.2" data-zh="关于本机">About Phone</button>
             </div>
             <small class="duo-caption" data-zh="v11 简体中文实录（1080p · 30 fps · Xcode 27.3 官方 iPhone Duo 机身比例）— 0 异常、0 系统崩溃、434 ms 弹出一步。">
               v11 zh-Hans-CN live capture (1080p · 30 fps · official Xcode 27.3 iPhone Duo chassis geometry) — 0 exceptions, 0 SystemUI crashes, 434 ms One Step open.
             </small>
           </div>
+
+          <div class="duo-gallery-head">
+            <h3 data-zh="iPhone Duo 实机画面图集">iPhone Duo Visual Gallery</h3>
+            <small data-zh="点击任意画面查看大图 · 支持左右方向键切换">Click any shot to zoom · Use ← / → keys to browse</small>
+          </div>
+          <div class="duo-gallery" id="duo-gallery">
+            <button type="button" class="card shot" data-index="0">
+              <img src="media/gallery/01-notes.jpg" alt="3-Pane Smartisan Notes on iPhone Duo" loading="lazy">
+              <div><strong data-zh="三栏锤子便签">3-Pane Smartisan Notes</strong><small data-zh="母公司系统终于在子公司上跑起来了！">Wood-grain 3-pane unfolded layout</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="1">
+              <img src="media/gallery/02-bigbang.jpg" alt="Big Bang bilingual segmentation on iPhone Duo" loading="lazy">
+              <div><strong data-zh="大爆炸 Big Bang">Big Bang</strong><small data-zh="中英双语一键拆词与快捷工具栏">Bilingual word chips &amp; action bar</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="2">
+              <img src="media/gallery/03-recents.jpg" alt="6-Card full-bleed Recents on iPhone Duo" loading="lazy">
+              <div><strong data-zh="6 卡片满屏多任务">6-Card Full-Bleed Recents</strong><small data-zh="原生宽屏自适应 · 零黑边裁剪">Edge-to-edge unfolded task grid</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="3">
+              <img src="media/gallery/04-cover.jpg" alt="0-degree folded cover screen One Step on iPhone Duo" loading="lazy">
+              <div><strong data-zh="0° 闭合外屏一步">0° Folded Cover One Step</strong><small data-zh="1774×2580 无黑边 · 4 列桌面重排">Edge-to-edge cover · live 6→4 col reflow</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="4">
+              <img src="media/gallery/05-onestep.jpg" alt="180-degree unfolded One Step on iPhone Duo" loading="lazy">
+              <div><strong data-zh="180° 展开态一步">180° Unfolded One Step</strong><small data-zh="434 ms 极速弹出 · 左侧三槽驻留">434 ms open · 3-slot side rail</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="5">
+              <img src="media/gallery/06-calc.jpg" alt="Braun Scientific Calculator on iPhone Duo" loading="lazy">
+              <div><strong data-zh="博朗科学计算器">Braun Scientific Calculator</strong><small data-zh="展开态宽屏科学键盘 · 2 + 3 = 5">Full unfolded scientific keypad</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="6">
+              <img src="media/gallery/07-springboard.jpg" alt="Red Smartisan Hammer app icon on iOS 27.3 SpringBoard" loading="lazy">
+              <div><strong data-zh="iOS 桌面红锤图标">Red Hammer on iOS</strong><small data-zh="原生 iOS 27.3 SpringBoard 应用图标">Native iOS 27.3 SpringBoard icon</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="7">
+              <img src="media/gallery/08-about.jpg" alt="Smartisan OS About Phone on iPhone Duo" loading="lazy">
+              <div><strong data-zh="关于本机">About This Phone</strong><small data-zh="Smartisan OS 8.5.2 (Android 17)">Smartisan OS 8.5.2 (Android 17)</small></div>
+            </button>
+          </div>
+
+          <dialog id="duo-lightbox" class="duo-lightbox" aria-label="iPhone Duo screenshot viewer">
+            <div class="lb-frame">
+              <div class="lb-bar">
+                <span id="lb-title"></span>
+                <span id="lb-count"></span>
+                <button type="button" class="key" id="lb-close" data-zh="关闭">Close</button>
+              </div>
+              <div class="lb-body">
+                <button type="button" class="key lb-nav" id="lb-prev" aria-label="Previous">‹</button>
+                <img id="lb-img" alt="">
+                <button type="button" class="key lb-nav" id="lb-next" aria-label="Next">›</button>
+              </div>
+              <small id="lb-sub"></small>
+            </div>
+          </dialog>
 
           <div class="ios-stats">
             <div class="card stat-card">

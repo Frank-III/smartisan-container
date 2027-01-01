@@ -296,6 +296,37 @@ if (duoVideo && chapterBtns.length) {
   });
 }
 
+// iPhone Duo 8-shot gallery lightbox
+const galleryShots = all("#duo-gallery .shot");
+const lightbox = $("#duo-lightbox");
+let lbIndex = 0;
+function openLightbox(index) {
+  if (!lightbox || !galleryShots.length) return;
+  lbIndex = (index + galleryShots.length) % galleryShots.length;
+  const card = galleryShots[lbIndex];
+  const img = card.querySelector("img");
+  $("#lb-img").src = img.src;
+  $("#lb-img").alt = img.alt;
+  $("#lb-title").textContent = card.querySelector("strong").textContent;
+  $("#lb-sub").textContent = card.querySelector("small").textContent;
+  $("#lb-count").textContent = `${lbIndex + 1} / ${galleryShots.length}`;
+  if (!lightbox.open) lightbox.showModal();
+}
+if (lightbox && galleryShots.length) {
+  galleryShots.forEach((card, i) => (card.onclick = () => openLightbox(i)));
+  $("#lb-close").onclick = () => lightbox.close();
+  $("#lb-prev").onclick = () => openLightbox(lbIndex - 1);
+  $("#lb-next").onclick = () => openLightbox(lbIndex + 1);
+  lightbox.onclick = (e) => {
+    if (e.target === lightbox) lightbox.close();
+  };
+  document.addEventListener("keydown", (e) => {
+    if (!lightbox.open) return;
+    if (e.key === "ArrowLeft") openLightbox(lbIndex - 1);
+    else if (e.key === "ArrowRight") openLightbox(lbIndex + 1);
+  });
+}
+
 // Keep landing-page SVG and button rules out of the original artboards.
 const shadow = $("#art").attachShadow({ mode: "open" });
 shadow.innerHTML = `<link rel="stylesheet" href="artboard.css"><style>
