@@ -6,12 +6,13 @@
 </p>
 
 <p align="center">
+  <a href="https://smartisan.pantaos.dev">Website</a> ·
+  <a href="https://github.com/Frank-III/smartisan-ios">iOS Native (iPhone / Duo)</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#device-compatibility">Compatibility</a> ·
   <a href="#not-supported-yet">Limitations</a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="docs/building.md">Build</a> ·
-  <a href="https://github.com/Frank-III/smartisan-container/releases">Releases</a> ·
   <a href="README.md">简体中文</a>
 </p>
 

@@ -6,12 +6,13 @@
 </p>
 
 <p align="center">
+  <a href="https://smartisan.pantaos.dev">官方网站</a> ·
+  <a href="https://github.com/Frank-III/smartisan-ios">iOS 原生版 (iPhone / Duo)</a> ·
   <a href="#开始使用">开始使用</a> ·
   <a href="#机型兼容性">机型兼容性</a> ·
   <a href="#尚未支持与已知限制">尚未支持</a> ·
   <a href="#工作原理">工作原理</a> ·
   <a href="docs/building.md">自行构建</a> ·
-  <a href="https://github.com/Frank-III/smartisan-container/releases">下载 Release</a> ·
   <a href="README_EN.md">English</a>
 </p>
 

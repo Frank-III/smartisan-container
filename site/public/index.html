@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Smartisan OS Container</title>
+    <title>Smartisan OS · Android Container &amp; iOS Native</title>
     <meta
       name="description"
-      content="Open-source Android container runtime for Smartisan OS 8.5 on stock arm64 phones. Explore device tests, limitations and build instructions.">
+      content="Open-source Android container runtime and native iOS static-AOT port for Smartisan OS 8.5 (Android 17) on stock arm64 Android phones, iPhone, and foldable iPhone Duo.">
     <link rel="icon" href="emblem.svg">
     <link rel="stylesheet" href="tokens.css">
     <link rel="stylesheet" href="style.css">
@@ -15,6 +15,7 @@
   <body>
     <svg style="display: none" xmlns="http://www.w3.org/2000/svg">
       <defs>
+        <path id="house" d="m3 11 9-8 9 8v10H3ZM9 21v-7h6v7"/>
         <path
           id="cube"
           d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10M8 4.8l9 5"
@@ -44,7 +45,8 @@
           Container</a
         >
         <nav>
-          <a href="#features" data-zh="功能">Features</a
+          <a href="#ios" data-zh="iPhone / Duo">iPhone &amp; Duo</a
+          ><a href="#features" data-zh="功能">Features</a
           ><a href="#architecture" data-zh="工作原理">How it works</a
           ><a href="#devices" data-zh="兼容性">Compatibility</a
           ><a href="#build" data-zh="构建">Build</a>
@@ -64,36 +66,38 @@
       <div class="hero">
         <div class="wrap">
           <div class="intro">
+            <div class="appmark"><img src="emblem.svg" alt="" width="84" height="84"></div><h1>Smartisan OS<br>Container</h1>
+            <p
+              data-zh="像打开普通应用一样，在原厂 arm64 Android 手机、iPhone 与折叠屏 iPhone Duo 上原生运行 Smartisan OS 8.5（Android 17）。"
+            >
+              Run Smartisan OS 8.5 (Android 17) as an ordinary app on stock
+              arm64 Android phones, iPhone, and foldable iPhone Duo.
+            </p>
+            <p data-zh="免 Root · 免越狱 · 免 JIT · 100% 离线运行。">
+              No root, no jailbreak, no JIT — 100% offline.
+            </p>
             <div class="notice">
               <i></i
               ><span data-zh="早期测试中，暂不适合日常使用"
                 >Early test · Not for daily use yet</span
               >
             </div>
-            <h1>Smartisan OS<br>Container</h1>
-            <p
-              data-zh="像打开普通应用一样，在原厂 arm64 Android 手机上运行 Smartisan OS 8.5（Android 17）。"
-            >
-              Run Smartisan OS 8.5 (Android 17) as an ordinary app on stock
-              arm64 Android phones.
-            </p>
-            <p data-zh="免 Root，免刷机，无需虚拟机。">
-              No root, no flashing, no VM.
-            </p>
             <div class="actions">
+<a class="key primary" href="Container-Lite-v12.apk" download>
+<svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-zh="下载诊断包 Lite APK · 2.1 MB（不含系统）">Download Diagnostic Lite APK · 2.1 MB</span></a>
               <a
-                class="key primary"
+                class="key" id="repo"
                 href="https://github.com/Frank-III/smartisan-container"
                 ><svg viewBox="0 0 24 24"><use href="#terminal" /></svg
                 ><span data-zh="在 GitHub 查看">View on GitHub</span></a
               >
-              <a class="key" href="#build"
-                ><svg viewBox="0 0 24 24"><use href="#book" /></svg
-                ><span data-zh="构建指南">Build guide</span></a
-              >
-            </div>
-            <div class="links">
-              <a
+              </div>
+<small class="download-note" data-zh="注意：仅 2.1 MB 开源运行时诊断包（v12 · arm64），不含系统镜像，无法独立启动 Smartisan OS。">Note: 2.1 MB open-source runtime diagnostic APK only (v12 · arm64) — no system image included; cannot boot Smartisan OS standalone.</small>
+<details><summary data-zh="验证下载文件">Verify download</summary>
+<small data-zh="本地测试签名，非正式发行版。安装前请核对 SHA-256。">Locally test-signed build. Verify the SHA-256 before installing.</small>
+<div>Container-Lite-v12.apk · SHA-256</div>
+<code id="digest">20a664bc9b997d1d95b989e697ffa2febde1e826d623e19c4b4de049cf20d352</code></details>
+<div class="links"><a href="#ios" data-zh="查看 iPhone Duo 真运行实录">Watch iPhone Duo demo</a><a href="#build" data-zh="构建指南">Build guide</a><a
                 href="https://github.com/Frank-III/smartisan-container/issues/new?template=bug_report.yml"
                 data-zh="反馈问题"
                 >Report a bug</a
@@ -109,11 +113,14 @@
             </div>
           </div>
           <div class="showcase">
-            <div class="rings"></div>
+
             <div class="phone">
               <div class="screen">
+                <div class="canvas">
+                <div id="art" lang="en"></div>
+                <div id="container" hidden>
                 <div class="status">
-                  9:41
+                  <span id="time">9:41</span>
                   <svg viewBox="0 0 60 14">
                     <path
                       d="M1 12v-2m4 2V8m4 4V6m4 6V3M20 5q7-6 14 0m-12 3q5-4 10 0m-7 2q2-1 4 0m-2 2h.1M40 2h16v10H40zm18 4v2"
@@ -121,7 +128,9 @@
                     <path stroke-width="5" d="M43 7h10" />
                   </svg>
                 </div>
-                <div class="title" data-zh="容器控制">Container Control</div>
+
+<div class="title bar" data-zh="容器控制">Container Control</div>
+
                 <div class="panel">
                   <div class="card">
                     <div class="row">
@@ -153,6 +162,7 @@
                     </div>
                     <svg viewBox="0 0 260 68" preserveAspectRatio="none">
                       <defs>
+        <path id="house" d="m3 11 9-8 9 8v10H3ZM9 21v-7h6v7"/>
                         <linearGradient id="fade" x2="0" y2="1">
                           <stop stop-color="currentColor" stop-opacity=".45" />
                           <stop
@@ -225,6 +235,7 @@
                   <a href="#devices" data-zh="查看限制 ↓">See limitations ↓</a>
                 </div>
                 <div class="tabs">
+
                   <button type="button" aria-pressed="true">
                     <svg viewBox="0 0 24 24"><use href="#pulse" /></svg
                     ><span data-zh="控制">Control</span></button
@@ -238,13 +249,79 @@
                 </div>
               </div>
             </div>
-            <small data-zh="交互模拟 · 示例数据"
-              >Interactive demo · Simulated data</small
+              </div>
+            </div>
+            <button type="button" class="key" id="switcher">
+              <svg viewBox="0 0 24 24"><use href="#cube"/></svg><span>Container</span>
+            </button>
+            <small data-zh="点按图标体验 · 模拟演示"
+              >Tap an icon to explore · Simulated demo</small
             >
           </div>
         </div>
       </div>
       <div class="wrap content">
+        <section id="ios" class="ios-section">
+          <div class="section-head">
+            <div>
+              <h2 data-zh="原生运行于 iPhone 与折叠屏 iPhone Duo">Native on iPhone &amp; iPhone Duo</h2>
+              <p data-zh="基于 Apache-2.0 静态 ARM64 翻译引擎 Nestvane 与全量 speed-AOT 编译管线，在普通 iOS 应用沙盒内离线运行完整 Smartisan OS 8.5.2（Android 17）——支持 1:1 视网膜画质、120 Hz ProMotion 与 iPhone Duo 0°↔180° 折叠热切换。">
+                Powered by the Apache-2.0 Nestvane static ARM64 translator and a full offline speed-AOT pipeline, Smartisan OS 8.5.2 (Android 17) runs inside a regular iOS app with 1:1 Retina scaling, 120 Hz ProMotion, and live 0°↔180° iPhone Duo fold transitions — zero jailbreak, zero JIT, zero cloud.
+              </p>
+            </div>
+            <div class="ios-badges">
+              <a class="key" href="https://github.com/Frank-III/smartisan-ios">
+                <svg viewBox="0 0 24 24"><use href="#terminal" /></svg>
+                <span data-zh="iOS 开源仓库 (smartisan-ios)">iOS Repo (smartisan-ios)</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="card duo-stage">
+            <div class="duo-video-wrap">
+              <video
+                id="duo-video"
+                src="media/smartisan-iphone-duo-v11-framed.mp4"
+                poster="media/duo-framed-poster.jpg"
+                controls
+                playsinline
+                muted
+                loop
+                preload="metadata"
+              ></video>
+            </div>
+            <div class="duo-chapters" role="group" aria-label="Demo chapters">
+              <button type="button" class="key chapter-btn" data-seek="1.6" data-zh="0° 外屏一步">0° Cover</button>
+              <button type="button" class="key chapter-btn" data-seek="6.2" data-zh="180° 展开桌面">180° Home</button>
+              <button type="button" class="key chapter-btn" data-seek="7.8" data-zh="一步 + 锤子便签">One Step &amp; Notes</button>
+              <button type="button" class="key chapter-btn" data-seek="15.0" data-zh="大爆炸分词">Big Bang</button>
+              <button type="button" class="key chapter-btn" data-seek="19.5" data-zh="6 卡片满屏多任务">6-Card Recents</button>
+              <button type="button" class="key chapter-btn" data-seek="27.2" data-zh="关于本机">About Phone</button>
+            </div>
+            <small class="duo-caption" data-zh="v11 简体中文实录（1080p · 30 fps · Xcode 27.3 官方 iPhone Duo 机身比例）— 0 异常、0 系统崩溃、434 ms 弹出一步。">
+              v11 zh-Hans-CN live capture (1080p · 30 fps · official Xcode 27.3 iPhone Duo chassis geometry) — 0 exceptions, 0 SystemUI crashes, 434 ms One Step open.
+            </small>
+          </div>
+
+          <div class="ios-stats">
+            <div class="card stat-card">
+              <small data-zh="iPhone 18 Pro Max 真机热启动">iPhone 18 Pro Max (Hardware)</small>
+              <strong>7.51 s</strong>
+              <span data-zh="BOOT_COMPLETED · 9.17 s 进桌面 · 1320×2448 120 Hz">BOOT_COMPLETED · 9.17 s Launcher · 1320×2448 120 Hz</span>
+            </div>
+            <div class="card stat-card">
+              <small data-zh="iPhone Duo 展开态热启动">iPhone Duo Unfolded (Sim)</small>
+              <strong>8.85 s</strong>
+              <span data-zh="BOOT_COMPLETED · 12.26 s 进桌面 · 2854×1774 @ 420 dpi">BOOT_COMPLETED · 12.26 s Launcher · 2854×1774 @ 420 dpi</span>
+            </div>
+            <div class="card stat-card">
+              <small data-zh="全量静态 AOT 翻译规模">Static ARM64 AOT Coverage</small>
+              <strong>1,413</strong>
+              <span data-zh="32 个原生 Framework · 0 启动期 dex2oat · 含 BootLists 预读">32 native frameworks · 0 boot dex2oat · BootLists prefetch</span>
+            </div>
+          </div>
+        </section>
+
         <section id="features">
           <h2 data-zh="功能特点">What it can do</h2>
           <div class="card grid" id="list"></div>
@@ -277,18 +354,28 @@
               </thead>
               <tbody>
                 <tr>
-                  <td>nubia Z70 Ultra (P0110)</td>
-                  <td>Android 15</td>
+                  <td data-zh="nubia M153 (豆包手机)">nubia M153</td>
+                  <td>Android 15 (Container)</td>
                   <td data-zh="早期测试">Early test</td>
                 </tr>
                 <tr>
                   <td>OPPO Find N6</td>
-                  <td>Android 15 / ColorOS</td>
+                  <td>Android 15 / ColorOS (Container)</td>
                   <td data-zh="下一步测试">Testing next</td>
                 </tr>
                 <tr>
-                  <td data-zh="其他 arm64 手机">Other arm64 phones</td>
-                  <td>Android 12+</td>
+                  <td data-zh="iPhone 18 Pro Max（真机）">iPhone 18 Pro Max (Hardware)</td>
+                  <td>iOS 27.3.1 (Native AOT)</td>
+                  <td data-zh="已验证 · 7.51 s 热启动 · 120 Hz">Verified · 7.51 s warm · 120 Hz</td>
+                </tr>
+                <tr>
+                  <td data-zh="iPhone Duo 折叠屏（模拟器）">iPhone Duo (Xcode 27.3 Sim)</td>
+                  <td>iOS 27.3 (Native AOT)</td>
+                  <td data-zh="已验证 · 0°↔180° 热切换 · 0 崩溃">Verified · 0°↔180° fold · 0 crashes</td>
+                </tr>
+                <tr>
+                  <td data-zh="其他 arm64 手机 / 8 GB+ iPhone">Other arm64 Android / 8 GB+ iPhone</td>
+                  <td>Android 12+ / iOS 17+</td>
                   <td data-zh="欢迎反馈">Reports welcome</td>
                 </tr>
               </tbody>
@@ -300,7 +387,7 @@
             >Submit a device report ↗</a
           >
         </section>
-        <section>
+        <section id="limits">
           <h2 data-zh="尚未支持">Not supported yet</h2>
           <ul class="card">
             <li
@@ -354,8 +441,30 @@ export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018"
           </div>
           <a
             href="https://github.com/Frank-III/smartisan-container/blob/main/docs/building.md"
-            data-zh="完整构建指南 ↗"
-            >Full build guide ↗</a
+            data-zh="Android 容器完整构建指南 ↗"
+            >Android container build guide ↗</a
+          >
+          <div class="card shell ios-shell">
+            <div>
+              smartisan-ios (macOS Apple Silicon + Xcode 27.3)
+              <button type="button"
+                class="key"
+                id="copy-ios"
+                data-zh="复制命令"
+                aria-live="polite"
+              >
+                Copy commands
+              </button>
+            </div>
+            <pre><code id="ios-code">git clone https://github.com/Frank-III/smartisan-ios.git
+git clone --branch v2.8.8 https://github.com/atomsprout/nestvane.git
+cd nestvane &amp;&amp; git apply ../smartisan-ios/patches/nestvane-v2.8.8-smartisan-duo.patch
+# Then compile speed-AOT &amp; translate with your own Android 17 arm64 rootfs (see docs/BUILDING.md)</code></pre>
+          </div>
+          <a
+            href="https://github.com/Frank-III/smartisan-ios/blob/main/docs/BUILDING.md"
+            data-zh="iOS 原生版完整构建与签名指南 ↗"
+            >iOS native build &amp; signing guide ↗</a
           >
           <p
             data-zh="容器内的进程共用一个宿主应用沙盒。请勿安装不可信应用或登录敏感账号。"
@@ -367,12 +476,18 @@ export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018"
         <footer>
           <div class="links">
             <a
+              href="https://github.com/Frank-III/smartisan-container"
+              >smartisan-container</a
+            ><a
+              href="https://github.com/Frank-III/smartisan-ios"
+              >smartisan-ios</a
+            ><a
+              href="https://github.com/atomsprout/nestvane"
+              data-zh="上游 Nestvane (Apache-2.0)"
+              >Upstream Nestvane (Apache-2.0)</a
+            ><a
               href="https://github.com/Frank-III/smartisan-container/blob/main/LICENSE"
               >Apache-2.0</a
-            ><a
-              href="https://github.com/Frank-III/smartisan-container/blob/main/CONTRIBUTING.md"
-              data-zh="参与贡献"
-              >Contributing</a
             ><a
               href="https://github.com/Frank-III/smartisan-container/blob/main/SECURITY.md"
               data-zh="私下报告安全问题"
@@ -380,17 +495,17 @@ export ANDROID_NDK_ROOT="$ANDROID_HOME/ndk/27.2.12479018"
             >
           </div>
           <p
-            data-zh="本站和开源仓库均不分发专有固件、包含 Smartisan 系统文件的 APK 或 rootfs 镜像。请自行准备有权使用的系统文件。"
+            data-zh="本站和开源仓库均不分发专有固件、包含 Smartisan 系统文件的 APK / IPA 或 rootfs 镜像。请自行准备有权使用的系统文件。"
           >
-            Neither this site nor the open-source repository distributes
-            proprietary firmware, APKs containing Smartisan system files, or
+            Neither this site nor the open-source repositories distribute
+            proprietary firmware, APKs/IPAs containing Smartisan system files, or
             rootfs images. Supply your own lawfully obtained guest system.
           </p>
           <p
-            data-zh="独立开源项目，与 Smartisan、字节跳动、Google 或 LineageOS 无关联，亦未获其赞助或认可。商标归各自权利人所有。软件按原样提供，不含任何担保。"
+            data-zh="独立开源项目，与 Smartisan、字节跳动、Apple、Google 或 LineageOS 无关联，亦未获其赞助或认可。商标归各自权利人所有。软件按原样提供，不含任何担保。"
           >
             An independent project with no affiliation, sponsorship or
-            endorsement from Smartisan, ByteDance, Google or LineageOS.
+            endorsement from Smartisan, ByteDance, Apple, Google or LineageOS.
             Trademarks belong to their owners. Software is provided as is,
             without warranty.
           </p>
