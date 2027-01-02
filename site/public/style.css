@@ -1256,3 +1256,471 @@ summary {
     display: none;
   }
 }
+
+/* ================================================================
+   v2 Flagship Hero: Interactive 3D Hinged iPhone Duo + Playground
+   ================================================================ */
+.hero-duo {
+  background: radial-gradient(circle at 72% 28%, #ffffffb5, transparent 58%), linear-gradient(170deg, var(--sky), var(--page));
+}
+[data-theme="dark"] .hero-duo {
+  background: radial-gradient(circle at 72% 28%, #34394866, transparent 58%), linear-gradient(170deg, var(--sky), var(--page));
+}
+.hero-duo .wrap.hero-duo-wrap {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding: 36px 0 42px;
+}
+.hero-copy {
+  display: grid;
+  gap: 14px;
+  max-width: 820px;
+}
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--sh-card);
+}
+.dot-live {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--call-green);
+  box-shadow: 0 0 0 3px #469b532e;
+}
+.hero-title {
+  margin: 4px 0;
+  font-size: clamp(36px, 4.6vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 650;
+}
+.hero-lead {
+  font-size: clamp(16px, 1.45vw, 19px);
+  line-height: 1.6;
+  max-width: 720px;
+  margin: 0;
+}
+.hero-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  max-width: 740px;
+  margin-top: 4px;
+}
+.hero-kpis > div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  box-shadow: var(--sh-card);
+  display: grid;
+  gap: 2px;
+}
+.hero-kpis strong {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.15;
+}
+.hero-kpis small {
+  font-size: 12px;
+}
+.hero-actions {
+  margin: 8px 0 0;
+  gap: 10px;
+}
+.hero-actions .key {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+}
+
+/* Interactive 3D Hinged iPhone Duo */
+.duo-3d-card {
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+.duo-3d-stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 42%, #f8f6f1, #e8e5dd);
+  border: 1px solid var(--line);
+  min-height: clamp(240px, 46vw, 520px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  perspective: 1600px;
+}
+[data-theme="dark"] .duo-3d-stage {
+  background: radial-gradient(circle at 50% 42%, #24262d, #14151a);
+}
+.duo-3d-book {
+  position: relative;
+  width: min(860px, 100%);
+  aspect-ratio: 16 / 9;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.2s ease-out;
+}
+.duo-wing {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transition: transform 0.08s linear, filter 0.08s linear;
+}
+.duo-wing-left {
+  transform-origin: right center;
+  border-radius: 12px 0 0 12px;
+}
+.duo-wing-right {
+  transform-origin: left center;
+  border-radius: 0 12px 12px 0;
+}
+.duo-wing img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: 200%;
+  max-width: none;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.duo-wing-left img {
+  left: 0;
+}
+.duo-wing-right img {
+  right: 0;
+}
+.duo-hinge-spine {
+  position: absolute;
+  left: 50%;
+  top: 4%;
+  bottom: 4%;
+  width: 4px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, #00000028, #ffffff44, transparent);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+  z-index: 3;
+}
+.duo-cover-layer {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.22s ease;
+  z-index: 4;
+}
+.duo-cover-layer img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+.duo-angle-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #14151acc;
+  color: #f4f5f8;
+  font-size: 12px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+  z-index: 5;
+}
+.duo-controls {
+  display: grid;
+  gap: 12px;
+}
+.hinge-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hinge-end {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+#hinge-slider {
+  flex: 1;
+  min-width: 160px;
+  accent-color: var(--blue-fill);
+  cursor: pointer;
+}
+#hinge-toggle {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.duo-scene-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.scene-pill {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+.scene-pill[aria-pressed="true"] {
+  background: linear-gradient(#4985e1, #2f69c4);
+  color: #fff;
+  box-shadow: 0 2px 3px #14327038, 0 0 0 1px #25559e, inset 0 1px #ffffff61;
+}
+
+/* Interactive Smartisan Playground */
+.playground-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 16px;
+}
+.toy-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.toy-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.toy-head strong {
+  display: block;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--text);
+}
+.toy-head small {
+  font-size: 13px;
+}
+.toy-badge {
+  flex: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 650;
+  background: var(--bar);
+  border: 1px solid var(--line);
+  color: var(--text);
+}
+.bb-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.bb-preset {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12px;
+}
+.bb-input-row {
+  display: flex;
+  gap: 8px;
+}
+#bb-input {
+  flex: 1;
+  min-width: 0;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--sunk);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+#bb-go {
+  height: 38px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+.bb-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 14px;
+  min-height: 112px;
+  align-content: flex-start;
+  border-radius: 10px;
+  background: var(--bar);
+  border: 1px solid var(--line);
+}
+.bb-chip {
+  padding: 6px 11px;
+  border-radius: 7px;
+  background: var(--card);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  box-shadow: var(--sh-key);
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.14s ease, color 0.14s ease;
+  animation: chip-pop 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+.bb-chip:hover {
+  transform: translateY(-1px);
+}
+.bb-chip[aria-pressed="true"] {
+  background: linear-gradient(#4d88e6, #326cc9);
+  color: #fff;
+  box-shadow: 0 2px 6px #2b60ba55, inset 0 1px #ffffff55;
+}
+@keyframes chip-pop {
+  from { opacity: 0; transform: scale(0.75) translateY(6px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.bb-footer,
+.race-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+.bb-actions {
+  display: flex;
+  gap: 8px;
+}
+.bb-actions .key,
+#race-start {
+  height: 34px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+
+/* Boot Race */
+.race-clock {
+  font-variant-numeric: tabular-nums;
+  color: var(--blue-fill);
+}
+.race-lanes {
+  display: grid;
+  gap: 14px;
+  padding: 12px 0;
+}
+.race-lane {
+  display: grid;
+  gap: 6px;
+}
+.race-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  flex-wrap: wrap;
+}
+.race-status {
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.race-track {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bar);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.race-bar {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+.bar-gold {
+  background: linear-gradient(90deg, #d84336, #ef7a42);
+}
+.bar-blue {
+  background: linear-gradient(90deg, #4985e1, #2f69c4);
+}
+.bar-muted {
+  background: linear-gradient(90deg, #8b8f99, #696d77);
+}
+
+/* Android Container Section */
+.android-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 28px;
+  align-items: center;
+}
+
+/* Hidden 7-Tap Craftsman Mode (Warm Smartisan Walnut & Cream Paper) */
+[data-craft="walnut"] {
+  --page: #f5efe2;
+  --sky: #fbf7ee;
+  --bar: #eadec8;
+  --card: #fffcf5;
+  --sunk: #fffdf8;
+  --line: #6d4c2c2e;
+  --text: #382515;
+  --ink: #382515;
+  --ink-2: #6b4e33;
+  --key-top: #fffaf0;
+  --key-end: #ecdfc6;
+}
+[data-craft="walnut"] header {
+  background: linear-gradient(180deg, #5d4129, #442d1b);
+  color: #f8eedc;
+  border-bottom-color: #2f1e11;
+}
+[data-craft="walnut"] header nav {
+  color: #e8d5b7;
+}
+[data-craft="walnut"] header .key {
+  background: linear-gradient(#6e4f34, #523822);
+  color: #fdf5e6;
+  border: 1px solid #8a6443;
+}
+.craft-toast {
+  position: fixed;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #221a14eb;
+  color: #f9efdc;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 12px 32px #0006;
+  z-index: 999;
+  backdrop-filter: blur(8px);
+}
+
+@media (max-width: 860px) {
+  .hero-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .playground-grid,
+  .android-split {
+    grid-template-columns: 1fr;
+  }
+}

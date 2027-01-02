@@ -233,6 +233,8 @@ function translate() {
   showTab(tab);
   statusText();
   check();
+  if (typeof applyHingeAngle === "function" && hingeSlider) applyHingeAngle(hingeSlider.value);
+  if (typeof updateBbSelection === "function") updateBbSelection();
 }
 $("#language").onclick = () => {
   chinese = !chinese;
@@ -293,6 +295,271 @@ if (duoVideo && chapterBtns.length) {
         b.setAttribute("aria-pressed", b === btn ? "true" : "false"),
       );
     };
+  });
+}
+
+// Tactile Web Audio mechanical key click for Braun Calculator & Big Bang chips
+let audioCtx;
+function playClick(freq = 640, dur = 0.018, gainVal = 0.055) {
+  try {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) return;
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(140, audioCtx.currentTime + dur);
+    gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + dur);
+  } catch {}
+}
+
+// =================================================================
+// 1. Interactive 3D Hinged iPhone Duo Hero (0° Cover <-> 180° Open)
+// =================================================================
+const hingeSlider = $("#hinge-slider");
+const hingeToggle = $("#hinge-toggle");
+const duoBook = $("#duo-3d-book");
+const wingLeft = $(".duo-wing-left");
+const wingRight = $(".duo-wing-right");
+const hingeSpine = $(".duo-hinge-spine");
+const coverLayer = $("#duo-cover-layer");
+const angleReadout = $("#duo-angle-readout");
+const postureLabel = $("#duo-posture-label");
+const scenePills = all(".scene-pill");
+
+function applyHingeAngle(deg) {
+  if (!hingeSlider || !duoBook) return;
+  const a = Math.max(0, Math.min(180, Number(deg)));
+  hingeSlider.value = a;
+  angleReadout.textContent = `${Math.round(a)}°`;
+  const foldProgress = (180 - a) / 180; // 0 = flat open, 1 = fully closed
+  const wingTilt = Math.min(72, foldProgress * 82);
+  wingLeft.style.transform = `rotateY(${wingTilt}deg)`;
+  wingRight.style.transform = `rotateY(${-wingTilt}deg)`;
+  wingLeft.style.filter = `brightness(${1 - foldProgress * 0.22})`;
+  wingRight.style.filter = `brightness(${1 - foldProgress * 0.14})`;
+  duoBook.style.transform = `rotateX(${foldProgress * 8}deg) scale(${1 - foldProgress * 0.08})`;
+  hingeSpine.style.opacity = a > 15 && a < 175 ? "1" : "0";
+  const showCover = a <= 55;
+  coverLayer.style.opacity = showCover ? String(Math.min(1, (55 - a) / 35)) : "0";
+  coverLayer.style.transform = showCover ? `scale(${0.94 + (1 - a / 55) * 0.06})` : "scale(0.92)";
+  postureLabel.textContent = showCover
+    ? t("Cover 1774×2580 (4-col)", "闭合外屏 1774×2580 · 4 列")
+    : a < 160
+      ? t("Flex Posture", "半折悬停态")
+      : t("Unfolded 2854×1774 (6-col)", "展开内屏 2854×1774 · 6 列");
+  hingeToggle.textContent = a > 90
+    ? t("Fold to 0°", "一键闭合")
+    : t("Unfold to 180°", "一键展开");
+}
+let hingeAnim;
+function animateHingeTo(target) {
+  cancelAnimationFrame(hingeAnim);
+  const start = Number(hingeSlider.value);
+  const t0 = performance.now();
+  const dur = 520;
+  function step(now) {
+    const p = Math.min(1, (now - t0) / dur);
+    const ease = 1 - Math.pow(1 - p, 3);
+    applyHingeAngle(start + (target - start) * ease);
+    if (p < 1) hingeAnim = requestAnimationFrame(step);
+  }
+  hingeAnim = requestAnimationFrame(step);
+}
+if (hingeSlider) {
+  hingeSlider.oninput = () => applyHingeAngle(hingeSlider.value);
+  hingeToggle.onclick = () => {
+    playClick(520, 0.025, 0.05);
+    animateHingeTo(Number(hingeSlider.value) > 90 ? 0 : 180);
+  };
+  scenePills.forEach((pill) => {
+    pill.onclick = () => {
+      playClick(680, 0.016, 0.045);
+      const src = pill.dataset.src;
+      $("#duo-img-left").src = src;
+      $("#duo-img-right").src = src;
+      scenePills.forEach((p) => p.setAttribute("aria-pressed", p === pill ? "true" : "false"));
+      if (Number(hingeSlider.value) < 120) animateHingeTo(180);
+    };
+  });
+  applyHingeAngle(180);
+}
+
+// =================================================================
+// 2. Live Interactive Big Bang (大爆炸) Smart CJK + EN Tokenizer
+// =================================================================
+const bbInput = $("#bb-input");
+const bbChips = $("#bb-chips");
+const bbCount = $("#bb-count");
+const bbPreview = $("#bb-selected-preview");
+const ZH_DICT = [
+  "母公司", "子公司", "系统", "终于", "跑起来", "起来", "原生", "运行", "折叠屏",
+  "漂亮", "实力派", "免越狱", "离线", "静态", "热启动", "输赢", "认真", "工匠",
+  "便签", "大爆炸", "一步", "多任务", "计算器", "锤子", "视网膜", "黑胶", "唱片"
+];
+function tokenizeBigBang(text) {
+  const tokens = [];
+  let i = 0;
+  while (i < text.length) {
+    const ch = text[i];
+    if (/\s/.test(ch)) { i++; continue; }
+    // English word / version number
+    const en = text.slice(i).match(/^[A-Za-z0-9]+(?:[.\-–][A-Za-z0-9]+)*/);
+    if (en) {
+      tokens.push(en[0]);
+      i += en[0].length;
+      continue;
+    }
+    // Known Chinese multi-char terms
+    let matched = "";
+    for (const w of ZH_DICT) {
+      if (text.startsWith(w, i) && w.length > matched.length) matched = w;
+    }
+    if (matched) {
+      tokens.push(matched);
+      i += matched.length;
+      continue;
+    }
+    tokens.push(ch);
+    i++;
+  }
+  return tokens;
+}
+function updateBbSelection() {
+  if (!bbChips) return;
+  const picked = all(".bb-chip[aria-pressed='true']").map((el) => el.textContent);
+  bbPreview.textContent = picked.length
+    ? t(`Selected: ${picked.join(" ")}`, `已选中：${picked.join(" ")}`)
+    : t("Click chips above to select", "点击上方词块即可高亮选中");
+}
+function explodeBigBang(text) {
+  if (!bbChips) return;
+  const clean = (text || "").trim();
+  const toks = tokenizeBigBang(clean);
+  bbCount.textContent = t(`${clean.length} chars · ${toks.length} chips`, `共 ${clean.length} 字 · ${toks.length} 词块`);
+  bbChips.innerHTML = "";
+  toks.forEach((tok, idx) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "bb-chip";
+    btn.textContent = tok;
+    btn.style.animationDelay = `${Math.min(idx * 18, 360)}ms`;
+    btn.setAttribute("aria-pressed", tok === "母公司" || tok === "子公司" || tok === "Smartisan" ? "true" : "false");
+    btn.onclick = () => {
+      playClick(760, 0.015, 0.045);
+      btn.setAttribute("aria-pressed", btn.getAttribute("aria-pressed") === "true" ? "false" : "true");
+      updateBbSelection();
+    };
+    bbChips.appendChild(btn);
+  });
+  updateBbSelection();
+}
+if (bbInput && bbChips) {
+  $("#bb-go").onclick = () => {
+    playClick(420, 0.03, 0.06);
+    explodeBigBang(bbInput.value);
+  };
+  bbInput.onkeydown = (e) => {
+    if (e.key === "Enter") { e.preventDefault(); $("#bb-go").click(); }
+  };
+  all(".bb-preset").forEach((p) => {
+    p.onclick = () => {
+      bbInput.value = p.dataset.text;
+      playClick(540, 0.02, 0.05);
+      explodeBigBang(bbInput.value);
+    };
+  });
+  $("#bb-clear").onclick = () => {
+    all(".bb-chip").forEach((c) => c.setAttribute("aria-pressed", "false"));
+    updateBbSelection();
+  };
+  $("#bb-copy").onclick = async () => {
+    const picked = all(".bb-chip[aria-pressed='true']").map((el) => el.textContent).join(" ");
+    if (!picked) return;
+    try {
+      await navigator.clipboard.writeText(picked);
+      $("#bb-copy").textContent = t("Copied!", "已复制");
+      setTimeout(() => ($("#bb-copy").textContent = t("Copy", "复制选中")), 1600);
+    } catch {}
+  };
+  explodeBigBang(bbInput.value);
+}
+
+// =================================================================
+// 3. 40.5x Boot-Speed Race Simulator (Real Measured Timings @ 10x)
+// =================================================================
+const raceBtn = $("#race-start");
+let raceRaf;
+if (raceBtn) {
+  raceBtn.onclick = () => {
+    cancelAnimationFrame(raceRaf);
+    playClick(580, 0.022, 0.05);
+    const t0 = performance.now();
+    const speed = 10; // 10x real-time (so 12.26s finishes in 1.23s, hold to 20s sim = 2s)
+    const maxSimSec = 16.0;
+    function tick(now) {
+      const sim = Math.min(maxSimSec, ((now - t0) / 1000) * speed);
+      $("#race-clock").textContent = `${sim.toFixed(2)} s`;
+      const p1 = Math.min(100, (sim / 9.17) * 100);
+      const p2 = Math.min(100, (sim / 12.26) * 100);
+      const p3 = Math.min(100, (sim / 304.66) * 100);
+      $("#race-b1").style.width = `${p1}%`;
+      $("#race-b2").style.width = `${p2}%`;
+      $("#race-b3").style.width = `${Math.max(1.5, p3)}%`;
+      $("#race-s1").textContent = sim >= 9.17 ? t("🏆 Home! 9.17 s (BOOT 7.51 s)", "🏆 已进桌面！9.17 s（启动 7.51 s）") : sim >= 7.51 ? "BOOT_COMPLETED · Loading Home..." : "Zygote → SystemUI...";
+      $("#race-s2").textContent = sim >= 12.26 ? t("✅ Home! 12.26 s (BOOT 8.85 s)", "✅ 已进桌面！12.26 s（启动 8.85 s）") : sim >= 8.85 ? "BOOT_COMPLETED · Loading Home..." : "Zygote → SystemUI...";
+      $("#race-s3").textContent = t(`Still booting... ${p3.toFixed(1)}% (needs 304.66 s)`, `仍在慢速解释启动... ${p3.toFixed(1)}%（需 304.66 s）`);
+      if (sim < maxSimSec) raceRaf = requestAnimationFrame(tick);
+      else raceBtn.textContent = t("↻ Replay Boot Race", "↻ 重放启动竞速");
+    }
+    raceBtn.textContent = t("Racing...", "竞速中...");
+    raceRaf = requestAnimationFrame(tick);
+  };
+}
+
+// =================================================================
+// 4. Hidden 7-Tap "Craftsman Mode / 工匠模式" Walnut Easter Egg
+// =================================================================
+let craftTaps = 0;
+let craftToastTimer;
+function showCraftToast(msg) {
+  const el = $("#craft-toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.hidden = false;
+  clearTimeout(craftToastTimer);
+  craftToastTimer = setTimeout(() => (el.hidden = true), 2600);
+}
+const brandLink = $(".brand");
+if (brandLink) {
+  brandLink.addEventListener("click", (e) => {
+    craftTaps++;
+    if (craftTaps >= 3 && craftTaps < 7) {
+      e.preventDefault();
+      playClick(600 + craftTaps * 40, 0.018, 0.05);
+      const left = 7 - craftTaps;
+      showCraftToast(t(`${left} more taps to unlock Craftsman Mode...`, `再点 ${left} 次激活隐藏工匠模式...`));
+    } else if (craftTaps >= 7) {
+      e.preventDefault();
+      craftTaps = 0;
+      const active = document.documentElement.dataset.craft === "walnut";
+      if (active) {
+        delete document.documentElement.dataset.craft;
+        playClick(420, 0.03, 0.05);
+        showCraftToast(t("Craftsman Mode off", "已退出工匠模式"));
+      } else {
+        document.documentElement.dataset.craft = "walnut";
+        playClick(880, 0.04, 0.07);
+        showCraftToast(t("🪵 Craftsman Walnut Mode unlocked · Proud by Nature (2014–2027)", "🪵 工匠胡桃木模式已激活 · 天生骄傲（2014–2027）"));
+      }
+    }
   });
 }
 
@@ -564,7 +831,11 @@ function calculator() {
     drawDigits();
   }
   many(".sy-key").forEach(
-    (btn) => (btn.onclick = () => press(btn.textContent)),
+    (btn) =>
+      (btn.onclick = () => {
+        playClick(btn.textContent === "=" ? 520 : 720, 0.015, 0.045);
+        press(btn.textContent);
+      }),
   );
   drawDigits();
 }

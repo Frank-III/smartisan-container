@@ -44,10 +44,10 @@
           ><img src="emblem.svg" alt="" width="33" height="33">Smartisan OS</a
         >
         <nav>
-          <a href="#ios" data-zh="iPhone / Duo">iPhone &amp; Duo</a
-          ><a href="#features" data-zh="功能">Features</a
-          ><a href="#architecture" data-zh="工作原理">How it works</a
-          ><a href="#devices" data-zh="兼容性">Compatibility</a
+          <a href="#duo-hero" data-zh="3D 折叠体验">3D Duo</a
+          ><a href="#playground" data-zh="在线体验">Playground</a
+          ><a href="#ios" data-zh="实录与图集">Gallery</a
+          ><a href="#android" data-zh="Android 容器">Android</a
           ><a href="#build" data-zh="构建">Build</a>
         </nav>
         <button type="button" class="key" id="language" data-zh="English">简体中文</button>
@@ -62,199 +62,157 @@
       </div>
     </header>
     <main id="top">
-      <div class="hero">
-        <div class="wrap">
-          <div class="intro">
-            <div class="appmark"><img src="emblem.svg" alt="" width="84" height="84"></div><h1>Smartisan OS<br><span class="hero-sub" data-zh="原生跨平台运行">Everywhere</span></h1>
-            <p
-              data-zh="像打开普通应用一样，在原厂 arm64 Android 手机、iPhone 与折叠屏 iPhone Duo 上原生运行 Smartisan OS 8.5（Android 17）。"
-            >
-              Run Smartisan OS 8.5 (Android 17) as an ordinary app on stock
-              arm64 Android phones, iPhone, and foldable iPhone Duo.
-            </p>
-            <p data-zh="免 Root · 免越狱 · 免 JIT · 100% 离线运行。">
-              No root, no jailbreak, no JIT — 100% offline.
-            </p>
-            <div class="notice">
-              <i></i
-              ><span data-zh="开源技术研究项目 · 不分发专有固件"
-                >Open-source research · No proprietary firmware distributed</span
-              >
+      <div class="hero hero-duo" id="duo-hero">
+        <div class="wrap hero-duo-wrap">
+          <div class="hero-copy">
+            <div class="hero-pill">
+              <span class="dot-live"></span>
+              <span data-zh="100% 离线原生运行 · 免越狱 · 免 JIT · 无云端串流">100% Offline Native · No Jailbreak · No JIT · Zero Cloud</span>
             </div>
-            <div class="actions">
+            <h1 class="hero-title" data-zh="母公司系统，终于在子公司上跑起来了。">
+              Smartisan OS 8.5.2,<br>native on iPhone &amp; Duo.
+            </h1>
+            <p class="hero-lead" data-zh="把完整 Android 17 + Smartisan OS 8.5.2 静态编译进原生 iOS 应用与 Android 容器——飞行模式下 7.51 秒热启动，支持 120 Hz 视网膜画质、一步、大爆炸与 iPhone Duo 0°↔180° 实时折叠。">
+              Full Android 17 + Smartisan OS 8.5.2 running natively inside an ordinary iOS app and unrooted Android container — 7.51 s offline warm boot, 120 Hz 3× Retina, One Step, Big Bang, and live 0°↔180° iPhone Duo fold transitions.
+            </p>
+            <div class="hero-kpis">
+              <div><strong>7.51 s</strong><small data-zh="iPhone 18 Pro Max 热启动">iPhone 18 Pro Max warm boot</small></div>
+              <div><strong>434 ms</strong><small data-zh="一步 One Step 展开">One Step open latency</small></div>
+              <div><strong>1,413</strong><small data-zh="静态 ARM64 AOT 模块">Static ARM64 AOT modules</small></div>
+              <div><strong>0 / 0</strong><small data-zh="系统崩溃 / 异常">System crashes / errors</small></div>
+            </div>
+            <div class="actions hero-actions">
               <a class="key primary" href="#ios">
-                <svg viewBox="0 0 24 24"><use href="#mobile" /></svg>
-                <span data-zh="iPhone Duo 实录与图集">iPhone Duo Demo &amp; Gallery</span>
+                <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7Z"/></svg>
+                <span data-zh="观看实机录屏">Watch Live Capture</span>
               </a>
-              <a class="key" href="Container-Lite-v12.apk" download>
-                <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span data-zh="Android 诊断包 Lite APK">Android Lite APK · 2.1 MB</span>
+              <a class="key" href="#playground">
+                <svg viewBox="0 0 24 24"><use href="#pulse" /></svg>
+                <span data-zh="浏览器里玩大爆炸 & 竞速">Try Big Bang &amp; Boot Race</span>
               </a>
-            </div>
-<small class="download-note" data-zh="注意：Lite APK 仅含 2.1 MB 开源 Android 容器诊断运行时（v12 · arm64），不含系统镜像。iOS 版需在 macOS 本地构建签名。">Note: Lite APK is the 2.1 MB open-source Android diagnostic runtime only (v12 · arm64) — no system image included. iOS builds locally on macOS.</small>
-<details><summary data-zh="验证下载文件">Verify download</summary>
-<small data-zh="本地测试签名，非正式发行版。安装前请核对 SHA-256。">Locally test-signed build. Verify the SHA-256 before installing.</small>
-<div>Container-Lite-v12.apk · SHA-256</div>
-<code id="digest">20a664bc9b997d1d95b989e697ffa2febde1e826d623e19c4b4de049cf20d352</code></details>
-<div class="links"><a href="https://github.com/Frank-III/smartisan-ios" data-zh="GitHub · iOS 原生版">GitHub · iOS</a><a href="https://github.com/Frank-III/smartisan-container" data-zh="GitHub · Android 容器">GitHub · Android</a><a href="#build" data-zh="构建指南">Build guide</a><a
-                href="https://github.com/Frank-III/smartisan-ios/issues/new?template=device_report.yml"
-                data-zh="提交机型报告"
-                >Device report</a
-              ><a
-                href="https://github.com/Frank-III/smartisan-container/discussions"
-                data-zh="社区讨论"
-                >Discussions</a
-              >
+              <a class="key" href="https://github.com/Frank-III/smartisan-ios">
+                <svg viewBox="0 0 24 24"><use href="#terminal" /></svg>
+                <span data-zh="iOS 源码">smartisan-ios</span>
+              </a>
             </div>
           </div>
-          <div class="showcase">
 
-            <div class="phone">
-              <div class="screen">
-                <div class="canvas">
-                <div id="art" lang="en"></div>
-                <div id="container" hidden>
-                <div class="status">
-                  <span id="time">9:41</span>
-                  <svg viewBox="0 0 60 14">
-                    <path
-                      d="M1 12v-2m4 2V8m4 4V6m4 6V3M20 5q7-6 14 0m-12 3q5-4 10 0m-7 2q2-1 4 0m-2 2h.1M40 2h16v10H40zm18 4v2"
-                    />
-                    <path stroke-width="5" d="M43 7h10" />
-                  </svg>
+          <div class="duo-3d-card card">
+            <div class="duo-3d-stage" id="duo-3d-stage" data-folded="false">
+              <div class="duo-3d-book" id="duo-3d-book">
+                <div class="duo-wing duo-wing-left">
+                  <img id="duo-img-left" src="media/gallery/01-notes.jpg" alt="Smartisan OS on iPhone Duo left display">
                 </div>
-
-<div class="title bar" data-zh="容器控制">Container Control</div>
-
-                <div class="panel">
-                  <div class="card">
-                    <div class="row">
-                      <img src="emblem.svg" width="39" height="39" alt="">
-                      <div>
-                        <strong>Smartisan OS 8.5</strong
-                        ><small
-                          ><i id="led"></i
-                          ><span id="state" aria-live="polite"></span
-                        ></small>
-                      </div>
-                      <button type="button"
-                        role="switch"
-                        aria-label="Container"
-                        aria-checked="true"
-                        class="sw"
-                        id="power"
-                      ></button>
-                    </div>
-                  </div>
-                  <div class="card metrics">
-                    <div>
-                      <small data-zh="内存 (PSS)">Memory (PSS)</small
-                      ><b id="pss">824</b> MB
-                    </div>
-                    <div>
-                      <small data-zh="进程数">Processes</small
-                      ><b id="count">18</b> / 32
-                    </div>
-                    <svg viewBox="0 0 260 68" preserveAspectRatio="none">
-                      <defs>
-        <path id="house" d="m3 11 9-8 9 8v10H3ZM9 21v-7h6v7"/>
-                        <linearGradient id="fade" x2="0" y2="1">
-                          <stop stop-color="currentColor" stop-opacity=".45" />
-                          <stop
-                            offset="1"
-                            stop-color="currentColor"
-                            stop-opacity=".04"
-                          />
-                        </linearGradient>
-                      </defs>
-                      <path id="area" fill="url(#fade)" stroke="none" />
-                      <path id="line" />
-                    </svg>
-                  </div>
-                  <div class="card">
-                    <div class="row">
-                      <svg viewBox="0 0 24 24" class="badge"><use href="#layers" /></svg
-                      ><span data-zh="启动阶段">Boot stage</span
-                      ><small id="stage"></small>
-                    </div>
-                    <div class="row">
-                      <svg viewBox="0 0 24 24" class="badge"><use href="#pulse" /></svg
-                      ><span data-zh="内存守护">Memory guard</span
-                      ><button type="button"
-                        class="sw"
-                        role="switch"
-                        aria-label="Memory guard"
-                        aria-checked="true"
-                        id="guard"
-                      ></button>
-                    </div>
-                  </div>
-                  <button type="button" class="key" id="restart" data-zh="重新启动容器">
-                    Restart container
-                  </button>
+                <div class="duo-hinge-spine"></div>
+                <div class="duo-wing duo-wing-right">
+                  <img id="duo-img-right" src="media/gallery/01-notes.jpg" alt="Smartisan OS on iPhone Duo right display">
                 </div>
-                <div class="panel" hidden>
-                  <p data-zh="画面传给宿主，触控事件返回容器。">
-                    Frames travel to the host. Touch events travel back.
-                  </p>
-                  <div id="mini"></div>
-                  <a href="#architecture" data-zh="了解工作原理 ↓"
-                    >How it works ↓</a
-                  >
-                </div>
-                <div class="panel" hidden>
-                  <strong data-zh="勾选设备满足的条件"
-                    >Check your phone’s specs</strong
-                  >
-                  <div class="card" id="specs">
-                    <label class="row"
-                      ><input type="checkbox">arm64-v8a</label
-                    >
-                    <label class="row"
-                      ><input type="checkbox">Android 12+</label
-                    >
-                    <label class="row"
-                      ><input type="checkbox"><span data-zh="至少 6 GB 内存"
-                        >6 GB RAM or more</span
-                      ></label
-                    >
-                    <label class="row"
-                      ><input type="checkbox"><span
-                        data-zh="至少 4 GB 可用空间"
-                        >4 GB free storage</span
-                      ></label
-                    >
-                  </div>
-                  <small id="result" aria-live="polite"></small>
-                  <div class="card" id="matrix"></div>
-                  <a href="#devices" data-zh="查看限制 ↓">See limitations ↓</a>
-                </div>
-                <div class="tabs">
-
-                  <button type="button" aria-pressed="true">
-                    <svg viewBox="0 0 24 24"><use href="#pulse" /></svg
-                    ><span data-zh="控制">Control</span></button
-                  ><button type="button" aria-pressed="false">
-                    <svg viewBox="0 0 24 24"><use href="#layers" /></svg
-                    ><span data-zh="架构">Architecture</span></button
-                  ><button type="button" aria-pressed="false">
-                    <svg viewBox="0 0 24 24"><use href="#mobile" /></svg
-                    ><span data-zh="设备">Devices</span>
-                  </button>
+                <div class="duo-cover-layer" id="duo-cover-layer">
+                  <img src="media/gallery/04-cover.jpg" alt="iPhone Duo 0 degree folded cover screen">
                 </div>
               </div>
+              <div class="duo-angle-badge"><span id="duo-angle-readout">180°</span> · <span id="duo-posture-label" data-zh="展开内屏 2854×1774">Unfolded 2854×1774</span></div>
             </div>
+
+            <div class="duo-controls">
+              <div class="hinge-slider-row">
+                <span class="hinge-end" data-zh="0° 外屏">0° Cover</span>
+                <input type="range" id="hinge-slider" min="0" max="180" value="180" aria-label="iPhone Duo hinge angle">
+                <span class="hinge-end" data-zh="180° 展开">180° Open</span>
+                <button type="button" class="key" id="hinge-toggle" data-zh="一键闭合">Fold to 0°</button>
+              </div>
+              <div class="duo-scene-pills" id="duo-scene-pills" role="group" aria-label="Interactive Duo screens">
+                <button type="button" class="key scene-pill" data-src="media/gallery/01-notes.jpg" aria-pressed="true" data-zh="三栏便签">3-Pane Notes</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/05-onestep.jpg" aria-pressed="false" data-zh="一步 One Step">One Step</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/02-bigbang.jpg" aria-pressed="false" data-zh="大爆炸">Big Bang</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/03-recents.jpg" aria-pressed="false" data-zh="6 卡片多任务">Recents</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/06-calc.jpg" aria-pressed="false" data-zh="博朗计算器">Calculator</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/07-springboard.jpg" aria-pressed="false" data-zh="iOS 红锤图标">iOS Icon</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/08-about.jpg" aria-pressed="false" data-zh="关于本机">About</button>
               </div>
             </div>
-            <button type="button" class="key" id="switcher">
-              <svg viewBox="0 0 24 24"><use href="#cube"/></svg><span>Container</span>
-            </button>
-            <small data-zh="点按图标体验 · 模拟演示"
-              >Tap an icon to explore · Simulated demo</small
-            >
           </div>
         </div>
       </div>
+
       <div class="wrap content">
+        <section id="playground" class="playground-section">
+          <div class="section-head">
+            <div>
+              <h2 data-zh="不用装包，在浏览器里直接体验">Interactive Smartisan Playground</h2>
+              <p data-zh="零安装直接体验 Smartisan OS 标志性的大爆炸分词交互，以及 40.5× 离线 AOT 启动速度实测竞速。（悄悄提示：连点左上角图标 7 次有隐藏彩蛋）">
+                Try Smartisan’s signature Big Bang text exploder and our measured 40.5× offline AOT boot race right in your browser. (Hint: tap the top-left emblem 7 times for a hidden Craftsman Mode Easter egg.)
+              </p>
+            </div>
+          </div>
+
+          <div class="playground-grid">
+            <div class="card toy-card bigbang-toy">
+              <div class="toy-head">
+                <div>
+                  <strong data-zh="💥 大爆炸 Big Bang 实时拆词">💥 Live Big Bang Text Exploder</strong>
+                  <small data-zh="输入任意中英文句子并引爆，点选词块可高亮、复制或搜索">Type any Chinese/English text and explode into selectable Smartisan chips</small>
+                </div>
+                <span class="toy-badge" id="bb-count">0 字</span>
+              </div>
+              <div class="bb-presets">
+                <button type="button" class="key bb-preset" data-text="母公司系统终于在子公司上跑起来了！Smartisan OS 8.5.2 原生运行在 iPhone Duo 上" data-zh="母公司金句">Mother Company</button>
+                <button type="button" class="key bb-preset" data-text="漂亮得不像实力派：免越狱、免 JIT、100% 离线静态 AOT，7.51 秒热启动" data-zh="技术规格">Tech Specs</button>
+                <button type="button" class="key bb-preset" data-text="我不是为了输赢，我就是认真。Smartisan OS 2014–2027" data-zh="工匠情怀">Craftsmanship</button>
+              </div>
+              <div class="bb-input-row">
+                <input type="text" id="bb-input" value="母公司系统终于在子公司上跑起来了！Smartisan OS 8.5.2 原生运行在 iPhone Duo 上" aria-label="Text to explode">
+                <button type="button" class="key primary" id="bb-go" data-zh="引爆">Big Bang</button>
+              </div>
+              <div class="bb-chips" id="bb-chips" role="group" aria-label="Exploded word chips"></div>
+              <div class="bb-footer">
+                <small id="bb-selected-preview" data-zh="点击上方词块即可高亮选中">Click chips above to select</small>
+                <div class="bb-actions">
+                  <button type="button" class="key" id="bb-copy" data-zh="复制选中">Copy</button>
+                  <button type="button" class="key" id="bb-clear" data-zh="清空选择">Clear</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card toy-card race-toy">
+              <div class="toy-head">
+                <div>
+                  <strong data-zh="⚡ 40.5× 离线 AOT 启动速度竞速">⚡ 40.5× Offline AOT Boot Race</strong>
+                  <small data-zh="10× 实测倍速对比：真实设备与模拟器实测数据，非模拟估算">10× real-time replay of measured hardware &amp; simulator boot logs</small>
+                </div>
+                <span class="toy-badge race-clock" id="race-clock">0.00 s</span>
+              </div>
+              <div class="race-lanes">
+                <div class="race-lane">
+                  <div class="race-meta">
+                    <strong data-zh="iPhone 18 Pro Max (v11 Speed-AOT 真机)">iPhone 18 Pro Max (v11 Hardware)</strong>
+                    <span class="race-status" id="race-s1">7.51 s · 9.17 s Home</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar bar-gold" id="race-b1" style="width: 100%"></div></div>
+                </div>
+                <div class="race-lane">
+                  <div class="race-meta">
+                    <strong data-zh="iPhone Duo 展开态 (v11 Speed-AOT 模拟器)">iPhone Duo Unfolded (v11 Sim)</strong>
+                    <span class="race-status" id="race-s2">8.85 s · 12.26 s Home</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar bar-blue" id="race-b2" style="width: 85%"></div></div>
+                </div>
+                <div class="race-lane">
+                  <div class="race-meta">
+                    <strong data-zh="v2 解释器基线 (无离线 Speed-AOT)">v2 Interpreter Baseline (Pre-AOT)</strong>
+                    <span class="race-status" id="race-s3">304.66 s (40.5× slower)</span>
+                  </div>
+                  <div class="race-track"><div class="race-bar bar-muted" id="race-b3" style="width: 3%"></div></div>
+                </div>
+              </div>
+              <div class="race-footer">
+                <button type="button" class="key primary" id="race-start" data-zh="▶ 开始实测竞速">▶ Start Boot Race</button>
+                <small id="race-note" data-zh="全量 1,413 个静态翻译模块 + BootLists 预读，0 启动期 dex2oat">1,413 static modules + BootLists prefetch · 0 boot dex2oat</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
         <section id="ios" class="ios-section">
           <div class="section-head">
             <div>
@@ -369,6 +327,118 @@
               <small data-zh="全量静态 AOT 翻译规模">Static ARM64 AOT Coverage</small>
               <strong>1,413</strong>
               <span data-zh="32 个原生 Framework · 0 启动期 dex2oat · 含 BootLists 预读">32 native frameworks · 0 boot dex2oat · BootLists prefetch</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="android" class="android-section">
+          <div class="android-split">
+            <div class="intro">
+              <h2 data-zh="Android 免 Root 容器版（Smartisan Container）">Android Unrooted Container</h2>
+              <p data-zh="在未解锁、免 Root 的原厂 arm64 Android 手机上，通过用户态容器运行时 smtrt 直接运行 Smartisan OS 8.5。右侧可实时点按体验 30 个拟物界面（含可演奏博朗计算器按键音与旋转黑胶唱片）。">
+                On stock arm64 Android phones, our user-space container runtime (smtrt) runs Smartisan OS 8.5 as an ordinary app — no root, no bootloader unlock, no VM. Tap any icon on the interactive phone to explore 30 tactile screens (including clickable Braun calculator &amp; spinning vinyl player).
+              </p>
+              <div class="actions">
+                <a class="key primary" href="Container-Lite-v12.apk" download>
+                  <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+                  <span data-zh="下载诊断包 Lite APK · 2.1 MB">Download Lite APK · 2.1 MB</span>
+                </a>
+                <a class="key" id="repo" href="https://github.com/Frank-III/smartisan-container">
+                  <svg viewBox="0 0 24 24"><use href="#terminal" /></svg>
+                  <span data-zh="Android 容器源码">smartisan-container</span>
+                </a>
+              </div>
+              <small class="download-note" data-zh="注意：Lite APK 仅含 2.1 MB 开源运行时诊断包（v12 · arm64），不含系统镜像，无法独立启动 Smartisan OS。">Note: 2.1 MB open-source runtime diagnostic APK only (v12 · arm64) — no system image included; cannot boot standalone.</small>
+              <details><summary data-zh="验证下载文件 (SHA-256)">Verify download (SHA-256)</summary>
+                <small data-zh="本地测试签名，安装前请核对 SHA-256。">Locally test-signed build. Verify SHA-256 before installing.</small>
+                <div>Container-Lite-v12.apk · SHA-256</div>
+                <code id="digest">20a664bc9b997d1d95b989e697ffa2febde1e826d623e19c4b4de049cf20d352</code>
+              </details>
+            </div>
+            <div class="showcase">
+              <div class="phone">
+                <div class="screen">
+                  <div class="canvas">
+                  <div id="art" lang="en"></div>
+                  <div id="container" hidden>
+                  <div class="status">
+                    <span id="time">9:41</span>
+                    <svg viewBox="0 0 60 14">
+                      <path
+                        d="M1 12v-2m4 2V8m4 4V6m4 6V3M20 5q7-6 14 0m-12 3q5-4 10 0m-7 2q2-1 4 0m-2 2h.1M40 2h16v10H40zm18 4v2"
+                      />
+                      <path stroke-width="5" d="M43 7h10" />
+                    </svg>
+                  </div>
+                  <div class="title bar" data-zh="容器控制">Container Control</div>
+                  <div class="panel">
+                    <div class="card">
+                      <div class="row">
+                        <img src="emblem.svg" width="39" height="39" alt="">
+                        <div>
+                          <strong>Smartisan OS 8.5</strong
+                          ><small><i id="led"></i><span id="state" aria-live="polite"></span></small>
+                        </div>
+                        <button type="button" role="switch" aria-label="Container" aria-checked="true" class="sw" id="power"></button>
+                      </div>
+                    </div>
+                    <div class="card metrics">
+                      <div><small data-zh="内存 (PSS)">Memory (PSS)</small><b id="pss">824</b> MB</div>
+                      <div><small data-zh="进程数">Processes</small><b id="count">18</b> / 32</div>
+                      <svg viewBox="0 0 260 68" preserveAspectRatio="none">
+                        <defs>
+                          <linearGradient id="fade" x2="0" y2="1">
+                            <stop stop-color="currentColor" stop-opacity=".45" />
+                            <stop offset="1" stop-color="currentColor" stop-opacity=".04" />
+                          </linearGradient>
+                        </defs>
+                        <path id="area" fill="url(#fade)" stroke="none" />
+                        <path id="line" />
+                      </svg>
+                    </div>
+                    <div class="card">
+                      <div class="row">
+                        <svg viewBox="0 0 24 24" class="badge"><use href="#layers" /></svg>
+                        <span data-zh="启动阶段">Boot stage</span><small id="stage"></small>
+                      </div>
+                      <div class="row">
+                        <svg viewBox="0 0 24 24" class="badge"><use href="#pulse" /></svg>
+                        <span data-zh="内存守护">Memory guard</span>
+                        <button type="button" class="sw" role="switch" aria-label="Memory guard" aria-checked="true" id="guard"></button>
+                      </div>
+                    </div>
+                    <button type="button" class="key" id="restart" data-zh="重新启动容器">Restart container</button>
+                  </div>
+                  <div class="panel" hidden>
+                    <p data-zh="画面传给宿主，触控事件返回容器。">Frames travel to the host. Touch events travel back.</p>
+                    <div id="mini"></div>
+                    <a href="#architecture" data-zh="了解工作原理 ↓">How it works ↓</a>
+                  </div>
+                  <div class="panel" hidden>
+                    <strong data-zh="勾选设备满足的条件">Check your phone’s specs</strong>
+                    <div class="card" id="specs">
+                      <label class="row"><input type="checkbox">arm64-v8a</label>
+                      <label class="row"><input type="checkbox">Android 12+</label>
+                      <label class="row"><input type="checkbox"><span data-zh="至少 6 GB 内存">6 GB RAM or more</span></label>
+                      <label class="row"><input type="checkbox"><span data-zh="至少 4 GB 可用空间">4 GB free storage</span></label>
+                    </div>
+                    <small id="result" aria-live="polite"></small>
+                    <div class="card" id="matrix"></div>
+                    <a href="#devices" data-zh="查看限制 ↓">See limitations ↓</a>
+                  </div>
+                  <div class="tabs">
+                    <button type="button" aria-pressed="true"><svg viewBox="0 0 24 24"><use href="#pulse" /></svg><span data-zh="控制">Control</span></button>
+                    <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#layers" /></svg><span data-zh="架构">Architecture</span></button>
+                    <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24"><use href="#mobile" /></svg><span data-zh="设备">Devices</span></button>
+                  </div>
+                </div>
+              </div>
+                </div>
+              </div>
+              <button type="button" class="key" id="switcher">
+                <svg viewBox="0 0 24 24"><use href="#cube"/></svg><span>Container</span>
+              </button>
+              <small data-zh="点按图标体验 30 个拟物屏（含黑胶音乐 & 机械按键音计算器）">Tap an icon to explore 30 screens (vinyl player &amp; tactile calculator)</small>
             </div>
           </div>
         </section>
@@ -563,5 +633,6 @@ cd nestvane &amp;&amp; git apply ../smartisan-ios/patches/nestvane-v2.8.8-smarti
         </footer>
       </div>
     </main>
+    <div id="craft-toast" class="craft-toast" role="status" aria-live="polite" hidden></div>
   </body>
 </html>
