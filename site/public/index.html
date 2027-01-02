@@ -70,7 +70,7 @@
               <span data-zh="100% 离线原生运行 · 免越狱 · 免 JIT · 无云端串流">100% Offline Native · No Jailbreak · No JIT · Zero Cloud</span>
             </div>
             <h1 class="hero-title" data-zh="母公司系统，终于在子公司上跑起来了。">
-              Smartisan OS 8.5.2,<br>native on iPhone &amp; Duo.
+              Smartisan OS 8.5.2, native on iPhone &amp; Duo.
             </h1>
             <p class="hero-lead" data-zh="把完整 Android 17 + Smartisan OS 8.5.2 静态编译进原生 iOS 应用与 Android 容器——飞行模式下 7.51 秒热启动，支持 120 Hz 视网膜画质、一步、大爆炸与 iPhone Duo 0°↔180° 实时折叠。">
               Full Android 17 + Smartisan OS 8.5.2 running natively inside an ordinary iOS app and unrooted Android container — 7.51 s offline warm boot, 120 Hz 3× Retina, One Step, Big Bang, and live 0°↔180° iPhone Duo fold transitions.
@@ -78,8 +78,8 @@
             <div class="hero-kpis">
               <div><strong>7.51 s</strong><small data-zh="iPhone 18 Pro Max 热启动">iPhone 18 Pro Max warm boot</small></div>
               <div><strong>434 ms</strong><small data-zh="一步 One Step 展开">One Step open latency</small></div>
-              <div><strong>1,413</strong><small data-zh="静态 ARM64 AOT 模块">Static ARM64 AOT modules</small></div>
-              <div><strong>0 / 0</strong><small data-zh="系统崩溃 / 异常">System crashes / errors</small></div>
+              <div><strong>1,428</strong><small data-zh="静态 ARM64 AOT 模块">Static ARM64 AOT modules</small></div>
+              <div><strong>0 / 0</strong><small data-zh="系统崩溃 / ANR">System crashes / ANRs</small></div>
             </div>
             <div class="actions hero-actions">
               <a class="key primary" href="#ios">
@@ -101,11 +101,11 @@
             <div class="duo-3d-stage" id="duo-3d-stage" data-folded="false">
               <div class="duo-3d-book" id="duo-3d-book">
                 <div class="duo-wing duo-wing-left">
-                  <img id="duo-img-left" src="media/gallery/01-notes.jpg" alt="Smartisan OS on iPhone Duo left display">
+                  <img id="duo-img-left" src="media/gallery/v12-vinyl.jpg" alt="Smartisan OS spinning Red Hammer vinyl player on iPhone Duo left display">
                 </div>
                 <div class="duo-hinge-spine"></div>
                 <div class="duo-wing duo-wing-right">
-                  <img id="duo-img-right" src="media/gallery/01-notes.jpg" alt="Smartisan OS on iPhone Duo right display">
+                  <img id="duo-img-right" src="media/gallery/v12-vinyl.jpg" alt="Smartisan OS spinning Red Hammer vinyl player on iPhone Duo right display">
                 </div>
                 <div class="duo-cover-layer" id="duo-cover-layer">
                   <img src="media/gallery/04-cover.jpg" alt="iPhone Duo 0 degree folded cover screen">
@@ -122,13 +122,16 @@
                 <button type="button" class="key" id="hinge-toggle" data-zh="一键闭合">Fold to 0°</button>
               </div>
               <div class="duo-scene-pills" id="duo-scene-pills" role="group" aria-label="Interactive Duo screens">
-                <button type="button" class="key scene-pill" data-src="media/gallery/01-notes.jpg" aria-pressed="true" data-zh="三栏便签">3-Pane Notes</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/v12-vinyl.jpg" aria-pressed="true" data-zh="黑胶唱片">Vinyl Player</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/v12-ios-multitask.jpg" aria-pressed="false" data-zh="iOS × 锤子同框">iOS × Smartisan</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/v12-home.jpg" aria-pressed="false" data-zh="17 宫格桌面">17-App Home</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/v12-recents.jpg" aria-pressed="false" data-zh="6 卡片全家桶">6-Card Recents</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/01-notes.jpg" aria-pressed="false" data-zh="三栏便签">3-Pane Notes</button>
                 <button type="button" class="key scene-pill" data-src="media/gallery/05-onestep.jpg" aria-pressed="false" data-zh="一步 One Step">One Step</button>
                 <button type="button" class="key scene-pill" data-src="media/gallery/02-bigbang.jpg" aria-pressed="false" data-zh="大爆炸">Big Bang</button>
-                <button type="button" class="key scene-pill" data-src="media/gallery/03-recents.jpg" aria-pressed="false" data-zh="6 卡片多任务">Recents</button>
+                <button type="button" class="key scene-pill" data-src="media/gallery/v12-recorder.jpg" aria-pressed="false" data-zh="双栏录音机">Recorder</button>
                 <button type="button" class="key scene-pill" data-src="media/gallery/06-calc.jpg" aria-pressed="false" data-zh="博朗计算器">Calculator</button>
                 <button type="button" class="key scene-pill" data-src="media/gallery/07-springboard.jpg" aria-pressed="false" data-zh="iOS 红锤图标">iOS Icon</button>
-                <button type="button" class="key scene-pill" data-src="media/gallery/08-about.jpg" aria-pressed="false" data-zh="关于本机">About</button>
               </div>
             </div>
           </div>
@@ -207,7 +210,7 @@
               </div>
               <div class="race-footer">
                 <button type="button" class="key primary" id="race-start" data-zh="▶ 开始实测竞速">▶ Start Boot Race</button>
-                <small id="race-note" data-zh="全量 1,413 个静态翻译模块 + BootLists 预读，0 启动期 dex2oat">1,413 static modules + BootLists prefetch · 0 boot dex2oat</small>
+                <small id="race-note" data-zh="全量 1,428 个静态翻译模块（33 个原生 Framework）+ BootLists 预读，0 启动期 dex2oat">1,428 static modules (33 frameworks) + BootLists prefetch · 0 boot dex2oat</small>
               </div>
             </div>
           </div>
@@ -230,11 +233,15 @@
           </div>
 
           <div class="card duo-stage">
+            <div class="reel-switcher" role="group" aria-label="Showcase video reels">
+              <button type="button" class="key reel-btn" data-reel="v12" aria-pressed="true" data-zh="🎬 v12 黑胶旗舰实录（含原声配乐）">🎬 v12 Spinning Vinyl Showcase (with Audio)</button>
+              <button type="button" class="key reel-btn" data-reel="v11" aria-pressed="false" data-zh="📱 v11 0°↔180° 折叠热切换全流程">📱 v11 0°↔180° Live Fold &amp; Unfold</button>
+            </div>
             <div class="duo-video-wrap">
               <video
                 id="duo-video"
-                src="media/smartisan-iphone-duo-v11-framed.mp4"
-                poster="media/duo-framed-poster.jpg"
+                src="media/smartisan-iphone-duo-v12-vinyl.mp4"
+                poster="media/smartisan-iphone-duo-v12-poster.jpg"
                 controls
                 playsinline
                 muted
@@ -242,7 +249,16 @@
                 preload="metadata"
               ></video>
             </div>
-            <div class="duo-chapters" role="group" aria-label="Demo chapters">
+            <div class="duo-chapters" id="chapters-v12" role="group" aria-label="v12 demo chapters">
+              <button type="button" class="key chapter-btn" data-seek="0.2" data-zh="17 宫格桌面">17-App Home</button>
+              <button type="button" class="key chapter-btn" data-seek="3.2" data-zh="红锤黑胶唱片">Red Hammer Vinyl</button>
+              <button type="button" class="key chapter-btn" data-seek="8.8" data-zh="一步 One Step">One Step</button>
+              <button type="button" class="key chapter-btn" data-seek="11.5" data-zh="三栏锤子便签">3-Pane Notes</button>
+              <button type="button" class="key chapter-btn" data-seek="14.8" data-zh="大爆炸分词">Big Bang</button>
+              <button type="button" class="key chapter-btn" data-seek="17.8" data-zh="6 卡片全家桶">6-Card Recents</button>
+              <button type="button" class="key chapter-btn" data-seek="20.2" data-zh="关于本机">About Phone</button>
+            </div>
+            <div class="duo-chapters" id="chapters-v11" role="group" aria-label="v11 fold demo chapters" hidden>
               <button type="button" class="key chapter-btn" data-seek="1.6" data-zh="0° 外屏一步">0° Cover</button>
               <button type="button" class="key chapter-btn" data-seek="6.2" data-zh="180° 展开桌面">180° Home</button>
               <button type="button" class="key chapter-btn" data-seek="7.8" data-zh="一步">One Step</button>
@@ -252,45 +268,61 @@
               <button type="button" class="key chapter-btn" data-seek="25.2" data-zh="博朗计算器">Calculator</button>
               <button type="button" class="key chapter-btn" data-seek="27.2" data-zh="关于本机">About Phone</button>
             </div>
-            <small class="duo-caption" data-zh="v11 简体中文实录（1080p · 30 fps · Xcode 27.3 官方 iPhone Duo 机身比例）— 0 异常、0 系统崩溃、434 ms 弹出一步。">
-              v11 zh-Hans-CN live capture (1080p · 30 fps · official Xcode 27.3 iPhone Duo chassis geometry) — 0 exceptions, 0 SystemUI crashes, 434 ms One Step open.
+            <small class="duo-caption" id="duo-caption" data-zh="v12 旗舰实录（1080p · 30 fps · Xcode 27.3 官方 iPhone Duo 机身）— 取消静音可聆听原创《母公司交响曲》黑胶原声；0 崩溃、0 ANR。">
+              v12 Flagship Capture (1080p · 30 fps · official Xcode 27.3 iPhone Duo chassis) — unmute to hear the original synthesized theme spinning on the Red Hammer vinyl; 0 crashes, 0 ANRs.
             </small>
           </div>
 
           <div class="duo-gallery-head">
-            <h3 data-zh="iPhone Duo 实机画面图集">iPhone Duo Visual Gallery</h3>
+            <h3 data-zh="iPhone Duo 12 张实机旗舰图集">iPhone Duo 12-Shot Flagship Gallery</h3>
             <small data-zh="点击任意画面查看大图 · 支持左右方向键切换">Click any shot to zoom · Use ← / → keys to browse</small>
           </div>
           <div class="duo-gallery" id="duo-gallery">
             <button type="button" class="card shot" data-index="0">
+              <img src="media/gallery/v12-vinyl.jpg" alt="Smartisan Music Player spinning Red Hammer vinyl record on iPhone Duo" loading="lazy">
+              <div><strong data-zh="黑胶唱片播放器">Red Hammer Vinyl Player</strong><small data-zh="《母公司交响曲》旋转黑胶与金属唱臂">Live spinning vinyl + lowered metallic tonearm</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="1">
+              <img src="media/gallery/v12-ios-multitask.jpg" alt="iOS 27.3 Safari showing smartisan.pantaos.dev beside live Smartisan OS on iPhone Duo" loading="lazy">
+              <div><strong data-zh="iOS × 锤子系统同框">iOS Safari × Smartisan OS</strong><small data-zh="左侧原生 Safari 显示本站，右侧运行锤子桌面">Apple iOS 27.3 multitasking with live Smartisan OS</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="2">
+              <img src="media/gallery/v12-home.jpg" alt="17-App full skeuomorphic Smartisan OS Home Grid on iPhone Duo" loading="lazy">
+              <div><strong data-zh="17 宫格拟物桌面">17-App Skeuomorphic Home</strong><small data-zh="便签、邮件、黑胶音乐、天气、录音机、白板全齐">Full 3-row 6-column Smartisan desktop grid</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="3">
+              <img src="media/gallery/v12-recents.jpg" alt="6-Card flagship multitasking Recents showing Vinyl, Recorder, Braun Calc, Notes, Files and About" loading="lazy">
+              <div><strong data-zh="6 卡片全家桶多任务">6-Card Flagship Recents</strong><small data-zh="黑胶、录音机、博朗计算器、三栏便签同屏驻留">Vinyl + Recorder + Calc + Notes + Files + About</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="4">
+              <img src="media/gallery/v12-recorder.jpg" alt="Two-pane Smartisan Sound Recorder on unfolded iPhone Duo" loading="lazy">
+              <div><strong data-zh="双栏拟物录音机">Two-Pane Sound Recorder</strong><small data-zh="wav 48KHz 波形录制 · 拉丝金属红点键">Brushed aluminum record button · 48 kHz WAV</small></div>
+            </button>
+            <button type="button" class="card shot" data-index="5">
               <img src="media/gallery/01-notes.jpg" alt="3-Pane Smartisan Notes on iPhone Duo" loading="lazy">
               <div><strong data-zh="三栏锤子便签">3-Pane Smartisan Notes</strong><small data-zh="母公司系统终于在子公司上跑起来了！">Wood-grain 3-pane unfolded layout</small></div>
             </button>
-            <button type="button" class="card shot" data-index="1">
+            <button type="button" class="card shot" data-index="6">
               <img src="media/gallery/02-bigbang.jpg" alt="Big Bang bilingual segmentation on iPhone Duo" loading="lazy">
               <div><strong data-zh="大爆炸 Big Bang">Big Bang</strong><small data-zh="中英双语一键拆词与快捷工具栏">Bilingual word chips &amp; action bar</small></div>
             </button>
-            <button type="button" class="card shot" data-index="2">
-              <img src="media/gallery/03-recents.jpg" alt="6-Card full-bleed Recents on iPhone Duo" loading="lazy">
-              <div><strong data-zh="6 卡片满屏多任务">6-Card Full-Bleed Recents</strong><small data-zh="原生宽屏自适应 · 零黑边裁剪">Edge-to-edge unfolded task grid</small></div>
-            </button>
-            <button type="button" class="card shot" data-index="3">
+            <button type="button" class="card shot" data-index="7">
               <img src="media/gallery/04-cover.jpg" alt="0-degree folded cover screen One Step on iPhone Duo" loading="lazy">
               <div><strong data-zh="0° 闭合外屏一步">0° Folded Cover One Step</strong><small data-zh="1774×2580 无黑边 · 4 列桌面重排">Edge-to-edge cover · live 6→4 col reflow</small></div>
             </button>
-            <button type="button" class="card shot" data-index="4">
+            <button type="button" class="card shot" data-index="8">
               <img src="media/gallery/05-onestep.jpg" alt="180-degree unfolded One Step on iPhone Duo" loading="lazy">
               <div><strong data-zh="180° 展开态一步">180° Unfolded One Step</strong><small data-zh="434 ms 极速弹出 · 左侧三槽驻留">434 ms open · 3-slot side rail</small></div>
             </button>
-            <button type="button" class="card shot" data-index="5">
+            <button type="button" class="card shot" data-index="9">
               <img src="media/gallery/06-calc.jpg" alt="Braun Scientific Calculator on iPhone Duo" loading="lazy">
               <div><strong data-zh="博朗科学计算器">Braun Scientific Calculator</strong><small data-zh="展开态宽屏科学键盘 · 2 + 3 = 5">Full unfolded scientific keypad</small></div>
             </button>
-            <button type="button" class="card shot" data-index="6">
+            <button type="button" class="card shot" data-index="10">
               <img src="media/gallery/07-springboard.jpg" alt="Red Smartisan Hammer app icon on iOS 27.3 SpringBoard" loading="lazy">
               <div><strong data-zh="iOS 桌面红锤图标">Red Hammer on iOS</strong><small data-zh="原生 iOS 27.3 SpringBoard 应用图标">Native iOS 27.3 SpringBoard icon</small></div>
             </button>
-            <button type="button" class="card shot" data-index="7">
+            <button type="button" class="card shot" data-index="11">
               <img src="media/gallery/08-about.jpg" alt="Smartisan OS About Phone on iPhone Duo" loading="lazy">
               <div><strong data-zh="关于本机">About This Phone</strong><small data-zh="Smartisan OS 8.5.2 (Android 17)">Smartisan OS 8.5.2 (Android 17)</small></div>
             </button>
@@ -325,8 +357,8 @@
             </div>
             <div class="card stat-card">
               <small data-zh="全量静态 AOT 翻译规模">Static ARM64 AOT Coverage</small>
-              <strong>1,413</strong>
-              <span data-zh="32 个原生 Framework · 0 启动期 dex2oat · 含 BootLists 预读">32 native frameworks · 0 boot dex2oat · BootLists prefetch</span>
+              <strong>1,428</strong>
+              <span data-zh="33 个原生 Framework · 17 款拟物应用 · 0 启动期 dex2oat">33 native frameworks · 17 Smartisan apps · 0 boot dex2oat</span>
             </div>
           </div>
         </section>

@@ -243,6 +243,12 @@ $("#language").onclick = () => {
   url.searchParams.set("lang", t("en", "zh-CN"));
   history.replaceState(null, "", url);
   translate();
+  if (typeof applyHingeAngle === "function" && $("#hinge-slider")) {
+    applyHingeAngle($("#hinge-slider").value);
+  }
+  if (typeof updateBbSelection === "function") {
+    updateBbSelection();
+  }
 };
 
 $("#copy").onclick = async () => {
@@ -285,15 +291,54 @@ if ($("#copy-ios")) {
 }
 const duoVideo = $("#duo-video");
 const chapterBtns = all(".chapter-btn");
+const reelBtns = all(".reel-btn");
 if (duoVideo && chapterBtns.length) {
   chapterBtns.forEach((btn) => {
     btn.onclick = () => {
+      playClick(660, 0.015, 0.045);
       const target = Number(btn.dataset.seek || 0);
       duoVideo.currentTime = target;
       duoVideo.play().catch(() => {});
       chapterBtns.forEach((b) =>
         b.setAttribute("aria-pressed", b === btn ? "true" : "false"),
       );
+    };
+  });
+}
+if (duoVideo && reelBtns.length) {
+  const reels = {
+    v12: {
+      src: "media/smartisan-iphone-duo-v12-vinyl.mp4",
+      poster: "media/smartisan-iphone-duo-v12-poster.jpg",
+      en: "v12 Flagship Capture (1080p · 30 fps · official Xcode 27.3 iPhone Duo chassis) — unmute to hear the original synthesized theme spinning on the Red Hammer vinyl; 0 crashes, 0 ANRs.",
+      zh: "v12 旗舰实录（1080p · 30 fps · Xcode 27.3 官方 iPhone Duo 机身）— 取消静音可聆听原创《母公司交响曲》黑胶原声；0 崩溃、0 ANR。",
+    },
+    v11: {
+      src: "media/smartisan-iphone-duo-v11-framed.mp4",
+      poster: "media/duo-framed-poster.jpg",
+      en: "v11 Live Fold Capture (1080p · 30 fps · 0° Cover → 180° Unfolded live reflow) — 434 ms One Step, 0 SystemUI crashes.",
+      zh: "v11 折叠热切换实录（1080p · 30 fps · 0° 外屏 ↔ 180° 内屏无黑边热切换）— 434 ms 弹出一步，0 系统崩溃。",
+    },
+  };
+  reelBtns.forEach((btn) => {
+    btn.onclick = () => {
+      const id = btn.dataset.reel;
+      const r = reels[id];
+      if (!r) return;
+      playClick(540, 0.02, 0.05);
+      reelBtns.forEach((b) => b.setAttribute("aria-pressed", b === btn ? "true" : "false"));
+      $("#chapters-v12").hidden = id !== "v12";
+      $("#chapters-v11").hidden = id !== "v11";
+      duoVideo.pause();
+      duoVideo.poster = r.poster;
+      duoVideo.src = r.src;
+      duoVideo.load();
+      duoVideo.play().catch(() => {});
+      const cap = $("#duo-caption");
+      if (cap) {
+        cap.dataset.zh = r.zh;
+        cap.textContent = t(r.en, r.zh);
+      }
     };
   });
 }
@@ -341,12 +386,15 @@ function applyHingeAngle(deg) {
   angleReadout.textContent = `${Math.round(a)}°`;
   const foldProgress = (180 - a) / 180; // 0 = flat open, 1 = fully closed
   const wingTilt = Math.min(72, foldProgress * 82);
+  const wingAlpha = a <= 55 ? Math.max(0, (a - 15) / 40) : 1;
   wingLeft.style.transform = `rotateY(${wingTilt}deg)`;
   wingRight.style.transform = `rotateY(${-wingTilt}deg)`;
+  wingLeft.style.opacity = String(wingAlpha);
+  wingRight.style.opacity = String(wingAlpha);
   wingLeft.style.filter = `brightness(${1 - foldProgress * 0.22})`;
   wingRight.style.filter = `brightness(${1 - foldProgress * 0.14})`;
   duoBook.style.transform = `rotateX(${foldProgress * 8}deg) scale(${1 - foldProgress * 0.08})`;
-  hingeSpine.style.opacity = a > 15 && a < 175 ? "1" : "0";
+  hingeSpine.style.opacity = a > 25 && a < 175 ? String(wingAlpha) : "0";
   const showCover = a <= 55;
   coverLayer.style.opacity = showCover ? String(Math.min(1, (55 - a) / 35)) : "0";
   coverLayer.style.transform = showCover ? `scale(${0.94 + (1 - a / 55) * 0.06})` : "scale(0.92)";
@@ -390,6 +438,20 @@ if (hingeSlider) {
     };
   });
   applyHingeAngle(180);
+  const duoStage = $(".duo-3d-stage");
+  if (duoStage && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    duoStage.addEventListener("pointermove", (e) => {
+      if (Number(hingeSlider.value) < 60) return;
+      const r = duoStage.getBoundingClientRect();
+      const nx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const ny = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      const foldProgress = (180 - Number(hingeSlider.value)) / 180;
+      duoBook.style.transform = `rotateX(${foldProgress * 8 - ny * 4.5}deg) rotateY(${nx * 5.5}deg) scale(${1 - foldProgress * 0.08})`;
+    });
+    duoStage.addEventListener("pointerleave", () => {
+      applyHingeAngle(hingeSlider.value);
+    });
+  }
 }
 
 // =================================================================
